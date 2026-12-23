@@ -11,3 +11,4 @@ paper/*.toc
 .mypy_cache/
 
 lean/.lake/
+exp-table.bin

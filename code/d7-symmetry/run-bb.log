@@ -1,0 +1,15 @@
+c3-L4.out jobs 16 of 16 boxes 32516 left 60
+
+real	0m9.592s
+user	0m0.000s
+sys	0m0.031s
+g21-L8.out jobs 256 of 256 boxes 21767228 left 0
+
+real	8m39.024s
+user	0m0.015s
+sys	0m0.015s
+z14-L8.out jobs 256 of 256 boxes 55082652 left 0
+
+real	10m29.799s
+user	0m0.015s
+sys	0m0.016s

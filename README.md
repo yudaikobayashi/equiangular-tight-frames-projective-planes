@@ -32,7 +32,8 @@ What is proved here:
 - **Roots of unity in C^7** (`paper/roots-of-unity.pdf`, Section 4). No ETF of 43 vectors in C^7 has entries that are m-th roots of unity
   (up to phases) when the 19-smooth part of m is at most 240 or divides 360 (computer-assisted, two independent programs).
 - **Small cases** (`paper/transitive.pdf`). No such ETF in C^7 has a unitary symmetry of order 43, and none in C^11 (111 vectors)
-  has one of order 37. The symmetry group of 43 such vectors in C^7 has order dividing 42.
+  has one of order 37. The symmetry group of 43 such vectors in C^7 (antiunitary ones included) is cyclic of order 1, 2, 3, 6 or 7;
+  the cases Z_7 ⋊ Z_3 and order 14 are excluded by an interval computation with directed rounding (`code/d7-symmetry/`).
 
 The other proofs are by hand, except where a computer is mentioned. The conjectures are open; `paper/conjecture.pdf` lists the evidence and the reasons for caution.
 The literature search did not include MathSciNet or zbMATH.
@@ -51,6 +52,7 @@ The literature search did not include MathSciNet or zbMATH.
 - `code/transitive-exclusion.py` — the case check for transitive ETFs with d ≤ 300 (Python 3, NumPy, SymPy).
 - `code/transitive-exclusion-1000.py`, `code/transitive-codes.py` — the further tests for 300 < d ≤ 1000 (Theorem 18).
 - `code/d7-roots/` — the searches for roots of unity in C^7 (C++, Python).
+- `code/d7-symmetry/` — the symmetry computations for C^7 (C, Python; `make-table.py` writes the table `interval-bb.c` reads).
 - `code/prime-roots-check.cpp` — the check for d = 9, 18, 28 (C++).
 - `code/*.out` — their outputs.
 

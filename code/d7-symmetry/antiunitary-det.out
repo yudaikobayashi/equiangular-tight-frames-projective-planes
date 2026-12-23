@@ -1,0 +1,11 @@
+d=7 t=5 c=1 f=3 P=999983 w=125482: combinations 32768, det = 0 mod P: 0
+d=7 t=3 c=2 f=5 P=999983 w=125482: combinations 1048576, det = 0 mod P: 0
+d=7 t=1 c=3 f=7 P=999983 w=125482: combinations 2097152, det = 0 mod P: 0
+d=7 t=5 c=1 f=3 P=1000033 w=348481: combinations 32768, det = 0 mod P: 0
+d=7 t=3 c=2 f=5 P=1000033 w=348481: combinations 1048576, det = 0 mod P: 0
+d=7 t=1 c=3 f=7 P=1000033 w=348481: combinations 2097152, det = 0 mod P: 0
+d=5 t=3 c=1 f=3 P=1000003 w=2: combinations 512, det = 0 mod P: 64
+d=5 t=1 c=2 f=5 P=1000003 w=2: combinations 1024, det = 0 mod P: 22
+d=6 t=4 c=1 f=3 P=1000039 w=457607: combinations 4096, det = 0 mod P: 0
+d=6 t=2 c=2 f=5 P=1000039 w=457607: combinations 32768, det = 0 mod P: 0
+d=3 t=1 c=1 f=3 P=1000039 w=206501: combinations 8, det = 0 mod P: 0
