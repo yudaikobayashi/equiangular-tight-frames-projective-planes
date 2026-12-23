@@ -32,7 +32,7 @@ Let $x\ne x'$ be vectors of an endpoint ETF, multiplied by phases so that all $x
 \begin{proof}
 Let $x_a\bar x'_a=\zeta^{\delta_a}$ with a primitive $q^k$-th root of unity $\zeta$. By~\eqref{eq:n}, $1+\sum_{a\ne b}\zeta^{\delta_a-\delta_b}=0$. This is a sum of $N$ roots of unity; so the cyclotomic polynomial $\Phi_{q^k}$ divides a polynomial with value $N$ at $1$, and $q=\Phi_{q^k}(1)$ divides $N$. Since $\gcd(n,N)=1$, $\ell\ne q$. If the order of $\ell$ modulo $q$ is even, then $-1$ is a power of $\ell$ modulo $q$, hence modulo $q^k$, and complex conjugation fixes every prime ideal of $\Z[\zeta]$ above $\ell$. So for $\alpha=\sum_a\zeta^{\delta_a}$ the exponent of such an ideal in $\alpha\bar\alpha=n$ is even. As $\ell$ is unramified, the exponent of $\ell$ in $n$ is even.
 \end{proof}
-The first statement for unital frames (all entries roots of unity) is in~\cite{STDH07}, and the second argument is the classical one of self-conjugacy; here only two vectors are used. For $d=7$, $N=43$, $2$ has order $14$ modulo $43$; so no two vectors of an ETF of $43$ vectors in $\C^7$ differ by phases of prime power order.
+The first statement for unital frames (all entries roots of unity) is~\cite{STDH07}, Theorem~20; by~\cite{STDH07}, Theorem~18, $d^2-d+1$ is the largest number of vectors of a unital ETF in $\C^d$. The the second argument is the classical one of self-conjugacy; here only two vectors are used. For $d=7$, $N=43$, $2$ has order $14$ modulo $43$; so no two vectors of an ETF of $43$ vectors in $\C^7$ differ by phases of prime power order.
 
 \section{Entries of prime order}
 Let $p>3$ be a prime and suppose that, after multiplying the vectors and the coordinates by phases, all entries are $p$-th roots of unity. We write the exponents: $X\subset\F_p^d/\F_p\mathbf 1$, and we may assume $0\in X$. Let $U$ be the linear span of $X$ and $r=\dim U$. The harmonic ETFs from difference sets in $\Z_p$ are those with $N=p$ and $r=1$: then $X=\F_p\cdot(g_1,\dots,g_d)$, where $\{g_a\}$ is the difference set.
@@ -101,7 +101,15 @@ Let $N=p$. If an endpoint ETF whose entries are, up to phases, $p$-th roots of u
 \begin{proof}
 By Theorem~\ref{t:class} there are planar difference sets $E,E'$ of order $n$ in $\Z_p$ such that $E'$ is not a translate of $tE$ for any $t\in\F_p^*$. Suppose that both developments are Desarguesian, i.e.\ isomorphic to $PG(2,n)$, $n=q^e$ with $q$ prime. Then $\Z_p$ acts on $PG(2,n)$ as a group of collineations of order $p$ in two ways. As $p=n^2+n+1$ divides $n^3-1=(n-1)p$ exactly once and does not divide $e\,n^3(n^2-1)$, the Sylow $p$-subgroups of $P\Gamma L(3,n)$ have order $p$ and are conjugate. So there is an isomorphism $\psi$ from the development of $E$ to that of $E'$ with $\psi(g+x)=\alpha(g)+\psi(x)$ for an automorphism $\alpha$ of $\Z_p$, i.e.\ $\psi(x)=tx+h$. It maps the line $E$ to a line $E'+h'$, so $tE+h=E'+h'$, a contradiction.
 \end{proof}
-It is a well-known conjecture that every finite cyclic projective plane is Desarguesian.
+It is a well-known conjecture that every finite cyclic projective plane is Desarguesian (\cite{HS09}, Conjecture~1). The last part of the proof is \cite{HS09}, Proposition~5.
+
+\begin{corollary}\label{c:41}
+Let $d\le41$ and let $N=d^2-d+1=p$ be prime. Then every endpoint ETF in $\C^d$ whose entries are, after multiplication of vectors and coordinates by phases, $p$-th roots of unity comes from a planar difference set in $\Z_p$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{t:main}(iv) there is a planar difference set of order $n=d-1\le40$ in $\Z_p$. Its order is a prime power by~\cite{Gor94}. By Huang and Schmidt~\cite{HS09} every cyclic projective plane of order $n<41$ is Desarguesian; as in the proof of Corollary~\ref{c:cyclic}, the planar difference sets of order $n$ in $\Z_p$ with sum $0$ are then the sets $tE_0$. Apply Theorem~\ref{t:class}.
+\end{proof}
+The values of $d\le41$ with $N$ prime are $3,4,6,7,9,13,15,16,18,21,22,25,28,34,39$; for those with $d-1$ not a prime power the corollary says that no such ETF exists. The first open value is $d=42$ ($p=1723$). The result of Huang and Schmidt is computer-assisted; the proofs for $d=3,4,6,9$ above are not, and Theorem~\ref{t:comp} is an independent check for $d=18,28$.
 
 \begin{theorem}[computer-assisted]\label{t:comp}
 The conclusion of Corollary~\ref{c:small} holds for $N=p=307,757$, i.e.\ $d=18,28$, and the computation confirms it for $d=9$. The planar difference sets of order $n$ in $\Z_p$ with sum $0$ form one class $\{tE_0\}$ for $p=7,13,31,73,307,757$, so Theorem~\ref{t:class} gives a second proof.
@@ -128,14 +136,21 @@ The partners in the table show that three vectors can satisfy all conditions wit
 Let $N=p$ and $r>1$. The matrix $(\lambda(x))$, $\lambda\in Y$, $x\in X$, is then a Butson Hadamard matrix of type $(p,p)$ which is not equivalent to the Fourier matrix, and by Hirasaka, Kim and Mizoguchi~\cite[Proposition~3.4]{HKM15} there is a non-Desarguesian projective plane of order $p$ (with an elation of order $p$). No such plane is known. So in this case an ETF which is not harmonic would give two non-Desarguesian planes: a cyclic one of order $d-1$ (Corollary~\ref{c:cyclic}) and one of prime order $d^2-d+1$.
 \end{remark}
 
+The result is an analogue of the theorem of Gluck~\cite{Gl90}, Hiramine~\cite{Hi89} and R\'onyai and Sz\H{o}nyi~\cite{RS89} that planar functions on $\F_p$ are quadratic, and of the uniqueness of $BH(p,p)$ for $p\le17$~\cite{HKM15}. Iosue, Mooney, Ehrenberg and Gorshkov~\cite{IMEG24} relate minimal designs with a cyclic group structure to Sidon sets; here no group structure is assumed.
 We found no earlier statement of Theorems~\ref{t:main},~\ref{t:mult},~\ref{t:class} and~\ref{t:comp}, after a search that did not include MathSciNet or zbMATH.
 
 \begin{thebibliography}{9}
+\bibitem{Gl90} D.~Gluck, \emph{A note on permutation polynomials and finite geometries}, Discrete Math.\ 80 (1990), 97--100.
+\bibitem{Gor94} D.~M.~Gordon, \emph{The prime power conjecture is true for $n<2{,}000{,}000$}, Electron.\ J.\ Combin.\ 1 (1994), R6.
 \bibitem{Hall47} M.~Hall, \emph{Cyclic projective planes}, Duke Math.\ J.\ 14 (1947), 1079--1090.
+\bibitem{Hi89} Y.~Hiramine, \emph{A conjecture on affine planes of prime order}, J.\ Combin.\ Theory Ser.\ A 52 (1989), 44--50.
+\bibitem{HS09} Y.~Huang and B.~Schmidt, \emph{Uniqueness of some cyclic projective planes}, Des.\ Codes Cryptogr.\ 50 (2009), 253--266.
 \bibitem{HKM15} M.~Hirasaka, K.-T.~Kim and Y.~Mizoguchi, \emph{Uniqueness of Butson Hadamard matrices of small degrees}, arXiv:1402.6807.
+\bibitem{IMEG24} J.~T.~Iosue, T.~C.~Mooney, A.~Ehrenberg and A.~V.~Gorshkov, \emph{Projective toric designs, quantum state designs, and mutually unbiased bases}, Quantum 8 (2024), 1546.
 \bibitem{Kob26} Y.~Kobayashi, \emph{Equiangular tight frames of $d^2-d+1$ vectors are flat}, 2026, \url{https://github.com/yudaikobayashi/maximal-complex-etf-flat}.
 \bibitem{Kob26d} Y.~Kobayashi, \emph{Do $d^2-d+1$ equiangular vectors in $\C^d$ force a projective plane of order $d-1$?}, 2026, \url{https://github.com/yudaikobayashi/equiangular-tight-frames-projective-planes}.
 \bibitem{LS83} L.~Lov\'asz and A.~Schrijver, \emph{Remarks on a theorem of R\'edei}, Studia Sci.\ Math.\ Hungar.\ 16 (1983), 449--454.
+\bibitem{RS89} L.~R\'onyai and T.~Sz\H{o}nyi, \emph{Planar functions over finite fields}, Combinatorica 9 (1989), 315--320.
 \bibitem{STDH07} M.~A.~Sustik, J.~A.~Tropp, I.~S.~Dhillon and R.~W.~Heath, \emph{On the existence of equiangular tight frames}, Linear Algebra Appl.\ 426 (2007), 619--635.
 \end{thebibliography}
 \end{document}
