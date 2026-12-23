@@ -153,12 +153,149 @@ There is no endpoint ETF in $\C^{19}$ ($N=343=7^3$) whose entries are, up to pha
 \begin{proof}
 $3$ divides $n=18$ and is a primitive root modulo $49$, hence modulo every power of $7$.
 \end{proof}
-By Ljunggren's theorem on the equation $x^2+x+1=y^q$ (see~\cite{BM02,BL15}), $d=19$ is the only $d$ for which $N$ is a proper prime power. A planar difference set of order $18$ in an abelian group of order $343$ would give such an ETF; so Corollary~\ref{c:19} contains the known nonexistence of these difference sets. For $d=7$ ($n=6$), Theorem~\ref{t:sc} excludes, for instance, Gram matrices over $\Z[\zeta_m]$ for $m=5,7,10,14,28,43$; the smallest values of $m$ not excluded are $6,8,12,15,16,18$.
+By Ljunggren's theorem on the equation $x^2+x+1=y^q$ (see~\cite{BM02,BL15}), $d=19$ is the only $d$ for which $N$ is a proper prime power. A planar difference set of order $18$ in an abelian group of order $343$ would give such an ETF; so Corollary~\ref{c:19} contains the known nonexistence of these difference sets. For $d=7$ ($n=6$), Theorem~\ref{t:sc} excludes, for instance, Gram matrices over $\Z[\zeta_m]$ for $m=5,7,10,14,28,43$; applied to $m/2$ when $m\equiv2\pmod4$, it also excludes $m=6$ and $18$; see Section~\ref{s:d7} for $d=7$.
 
 The result is an analogue of the theorem of Gluck~\cite{Gl90}, Hiramine~\cite{Hi89} and R\'onyai and Sz\H{o}nyi~\cite{RS89} that planar functions on $\F_p$ are quadratic, and of the uniqueness of $BH(p,p)$ for $p\le17$~\cite{HKM15}. Iosue, Mooney, Ehrenberg and Gorshkov~\cite{IMEG24} relate minimal designs with a cyclic group structure to Sidon sets; here no group structure is assumed.
 We found no earlier statement of Theorems~\ref{t:main},~\ref{t:mult},~\ref{t:class},~\ref{t:comp} and~\ref{t:sc}, after a search that did not include MathSciNet or zbMATH.
 
-\begin{thebibliography}{9}
+\section{Roots of unity of composite order in dimension $7$}\label{s:d7}
+
+In this section $d=7$, $n=6$ and $N=43$. We ask whether, after multiplying the vectors and the coordinates by phases, all entries of an endpoint ETF in the flat basis can be $m$-th roots of unity for some $m\ge2$. A solution for $m$ is also a solution for every multiple of $m$, so the question is about the divisibility poset of $m$.
+
+\subsection{The model}
+Let $\zeta=\zeta_m=e^{2\pi i/m}$, $G_m=\Z_m^7/\Z_m\mathbf 1$ and, for $s\in G_m$, $\alpha(s)=\sum_a\zeta^{s_a}$; $|\alpha(s)|$ is well defined. Put
+\[S_m=\{s\in G_m:\ |\alpha(s)|^2=6\}.\]
+If the entries of $\sqrt7\,x$ are $\zeta^{x_a}$ (up to the phases of the vector and of the coordinates), then $x$ is determined as an element of $G_m$, and~\eqref{eq:n} says that $x-x'\in S_m$ for $x\ne x'$. Conversely, $43$ vectors of $\C^7$ with $|\langle x,x'\rangle|^2=6/49$ attain the Welch bound $\frac{N-d}{d(N-1)}=\frac6{49}$ and therefore form an ETF. So:
+
+\begin{proposition}\label{p:clique}
+There is an endpoint ETF in $\C^7$ whose entries in the flat basis are, up to phases of the vectors and of the coordinates, $m$-th roots of unity if and only if there is a set $X\subset G_m$ of $43$ elements with $X-X\setminus\{0\}\subset S_m$, i.e.\ a clique of size $43$ in the Cayley graph of $(G_m,S_m)$. We may assume $0\in X$.
+\end{proposition}
+\begin{proof}
+The first statement was shown above; $S_m=-S_m$ and $0\notin S_m$, since $|\alpha(0)|^2=49$. Multiplying the coordinates by the phases $\zeta^{-x_a}$ translates $X$ by $-x$.
+\end{proof}
+
+The group $\Sigma_m=\mathrm{Sym}(7)\times(\Z/m)^*$ acts on $G_m$ by permuting coordinates and by $s\mapsto us$; it fixes $0$ and preserves $S_m$, because $|\alpha(us)|^2=\sigma_u(|\alpha(s)|^2)$ for the Galois automorphism $\sigma_u\colon\zeta\mapsto\zeta^u$, which commutes with complex conjugation. It maps cliques containing $0$ to cliques containing $0$.
+
+\subsection{Two vectors and self-conjugacy}
+\begin{proposition}\label{p:sc2}
+Let $\ell\in\{2,3\}$ and write $m=\ell^am'$ with $\ell\nmid m'$. Suppose that $a\le1$ if $\ell=2$ and $a=0$ if $\ell=3$, and that $m'\le2$ or $-1$ is a power of $\ell$ modulo $m'$. Then $S_m=\emptyset$; in particular no two vectors of an endpoint ETF in $\C^7$ differ by $m$-th roots of unity.
+\end{proposition}
+\begin{proof}
+If $\ell=2$ and $a=1$, then $m'$ is odd and $\Z[\zeta_m]=\Z[\zeta_{m'}]$; in all cases $\alpha=\alpha(s)\in\Z[\zeta_{m'}]$ with $\ell\nmid m'$. So $\ell$ is unramified in $\mathbb{Q}(\zeta_{m'})$, and the hypothesis says that complex conjugation fixes every prime ideal $\mathfrak l$ above $\ell$ (for $m'\le2$ the field is $\mathbb{Q}$). Then $v_{\mathfrak l}(\alpha)=v_{\mathfrak l}(\bar\alpha)$, so $v_{\mathfrak l}(\alpha\bar\alpha)$ is even, whereas $v_{\mathfrak l}(6)=1$.
+\end{proof}
+This is the two-vector argument of Proposition~\ref{p:two} for general $m$; since $v_\ell(6)=1$ is odd, two vectors suffice and Theorem~\ref{t:sc} gives nothing more for $d=7$. The only point beyond Theorem~\ref{t:sc} is that $m\equiv2\pmod4$ may be replaced by $m/2$. For instance $m=6$ ($-1\equiv2\pmod3$) and $m=18$ ($2$ is a primitive root modulo $9$) are excluded, as well as $m=22,26,54$; so in the list after Corollary~\ref{c:19} the values $6$ and $18$ are in fact excluded by Theorem~\ref{t:sc} applied to $m/2$. If $\ell$ ramifies in $\mathbb{Q}(\zeta_m)$, its ramification index $\varphi(\ell^a)$ is even and the argument gives nothing. The condition of Proposition~\ref{p:sc2} is sufficient but not necessary for $S_m=\emptyset$: by the computation below, $S_m=\emptyset$ for all $m\le11$, for $m=13,\dots,19$, and for example for $m=44$, which is not covered by the proposition. The smallest $m$ with $S_m\neq\emptyset$ is $m=12$.
+
+\subsection{Large prime divisors can be removed}
+Let $p$ be a prime, $m=p^km'$ with $k\ge1$, $p\nmid m'$, and let $\pi\colon G_m\to G_{m'}$ be reduction modulo $m'$.
+
+\begin{theorem}\label{t:drop}
+Let $p\ge23$. If $s\in S_m$, then $\pi(s)\in S_{m'}$. Consequently, if $X$ is a clique of size $43$ in $(G_m,S_m)$, then $\pi(X)$ is a clique of size $43$ in $(G_{m'},S_{m'})$.
+\end{theorem}
+
+For the proof we need the following finite problem. Write $e(t)=e^{2\pi it}$. For $i\in\Z_p^7$ (with repetitions allowed) and $y\in(\mathbb R/\Z)^7$ consider the equations
+\begin{equation}\label{eq:star}
+\sum_{\substack{a\ne b\\ i_a=i_b}}e(y_a-y_b)=0,\qquad \sum_{\substack{a\ne b\\ i_a-i_b=c}}e(y_a-y_b)=1\quad(c\in\Z_p^*).
+\end{equation}
+
+\begin{proposition}[computer-assisted]\label{p:star}
+For primes $p\ge23$ the system~\eqref{eq:star} has no solution.
+\end{proposition}
+\begin{proof}
+The second equation forces every $c\in\Z_p^*$ to be a difference $i_a-i_b$; as there are $42$ ordered pairs, $p\le43$. If $p=43$, every $c\ne0$ is a difference exactly once and all $i_a$ are different, so $\{i_a\}$ is a planar difference set of order $6$ in $\Z_{43}$; there is none, since there is no projective plane of order $6$ by the Bruck--Ryser theorem~\cite{BRC}. For $23\le p\le41$ we may normalize $i$ by translations, multiplication by $\Z_p^*$ and permutations, and $y$ by a common translation. The numbers of classes of $i$ with $\{i_a-i_b\}\supset\Z_p^*$ are $326,150,90,3,0$ for $p=23,29,31,37,41$. For each class the system was shown to be inconsistent by two independent programs:
+\begin{enumerate}
+\item[(a)] Every equation is a vanishing sum of roots of unity with coefficients $1$ (in the second equation the constant is moved to the left as $e(1/2)$). A vanishing sum of weight at most $5$ is a disjoint union of rotated regular $2$-, $3$- and $5$-gons (\cite{PR98}, \cite{LL00}). The program branches over these decompositions for all equations of weight $\le5$, keeps the resulting linear conditions on $y$ modulo $1$ in Hermite normal form, and in every branch either finds a contradiction or determines $y$ up to finitely many values, which are then substituted into all equations. No solution and no undetermined branch occurs.
+\item[(b)] If $c\ne0$ is a difference exactly once, then $e(y_a-y_b)=1$; if it is a difference exactly twice, $e(u)+e(v)=1$ forces $\{u,v\}=\{\frac16,-\frac16\}$; if $i_a=i_b$ for a pair $a\ne b$, then this is the only such pair (five different values $i_a$ give at most $20<p-1$ differences), and $\cos2\pi(y_a-y_b)=0$. Branching over the signs and propagating the differences $y_a-y_b$ along the resulting graph, all branches but $13$ are contradictory. In $10$ of them $y\in\frac1{12}\Z^7$ is determined and all equations are checked exactly in $\Z[\zeta_{12}]$; in the remaining $3$ (for $p=23$) one free parameter remains, and a Gr\"obner basis over $\mathbb{Q}$ of the equations, with the free phase as an unknown, is $\{1\}$.
+\end{enumerate}
+Both programs find the expected solutions for $d=3$, $p=7$ and $d=4$, $p=13$ (planar difference sets with $y=0$) and for $d=3$, $p=5$ (with $y=(0,\pm\frac16,0)$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:drop}]
+Let $s\in S_m$ and $E=[0]+\sum_{a\ne b}[s_a-s_b]\in\Z[\Z_m]$, a sum of $43$ terms. Since $|\alpha(s)|^2=7+\sum_{a\ne b}\zeta^{s_a-s_b}$, we have $\chi(E)=0$ for the character $\chi(t)=\zeta^t$. Write $\Z_m=\Z_{p^k}\times\Z_{m'}$ and choose $\zeta_{p^k}$, $\zeta_{m'}$ with $\zeta_m^t=\zeta_{p^k}^{t}\zeta_{m'}^{t}$ under this identification (both are primitive roots of unity of the respective orders). For $c\in\Z_{p^k}$ let
+\[B_c=\sum\zeta_{m'}^{\mu}\in K=\mathbb{Q}(\zeta_{m'}),\]
+the sum over the terms $(c,\mu)$ of $E$ with $p$-component $c$. Then $\sum_cB_c\zeta_{p^k}^c=0$, and $\sum_cB_c=\psi(\pi(E))=|\alpha(\pi(s))|^2-6$, where $\psi(\mu)=\zeta_{m'}^\mu$. As the terms other than $[0]$ come in pairs $t,-t$, $B_{-c}=\overline{B_c}$. We show $B\equiv0$; then $|\alpha(\pi(s))|^2=6$.
+
+(1) Let $H\le\Z_{p^k}$ be the subgroup of order $p$. Since $[K(\zeta_{p^k}):K]=\varphi(p^k)$, the minimal polynomial of $\zeta_{p^k}$ over $K$ is $\Phi_{p^k}(x)=\Phi_p(x^{p^{k-1}})$, and the $K$-linear relations among the $\zeta_{p^k}^c$ form a space of dimension $p^k-\varphi(p^k)=p^{k-1}$. The functions constant on the cosets of $H$ are relations and span such a space. So $B$ is constant on every coset $r+H$, with value $A_r$, say.
+
+(2) Suppose $B\not\equiv0$, and let $A_r\ne0$. Then each of the $p$ elements of $r+H$ is the $p$-component of a term, so $p\le43<2p$, and $A_r$ is the only nonzero value. As $A_{-r}=\overline{A_r}$ and $p$ is odd, $r+H=H$.
+
+(3) Let $I_a\in\Z_{p^k}$ be the $p$-component of $s_a$. We claim that all $I_a$ lie in one coset of $H$. This is trivial for $k=1$. Let $k\ge2$ and split the coordinates into classes by $I_a$ modulo $p^{k-1}$, of sizes $s_1\ge s_2\ge\dots$. Every $c\in H\setminus\{0\}$ is some $I_a-I_b$, necessarily with $a,b$ in the same class, so $p-1\le\sum_js_j(s_j-1)$. With $p\ge23$ and $\sum s_j=7$ the only possibilities besides $(7)$ are $(6,1)$ and $(5,2)$. Let $C$ be a class and $C'$ the other one, and let $r'\ne0$ be the difference of their positions modulo $p^{k-1}$. The terms with $p$-component in $r'+H$ are exactly the $I_a-I_b$, $a\in C$, $b\in C'$ (the others lie in $H$ or in $-r'+H\ne r'+H$), and $B$ vanishes there; so every value $I_a-I_b$ that occurs occurs at least twice, since a single root of unity is not $0$.
+For $(6,1)$ let $C$ be the class of size $6$ and $C'=\{b\}$; then the six values $I_a$, $a\in C$, fall into groups of equal values of size $\ge2$; there are at most $3$ different values, and at most $6$ different nonzero differences within $C$, fewer than $p-1$.
+For $(5,2)$ (only $p=23$) we have $p-1=22=20+2$, so the values $I_a$ in each class are different and every element of $H\setminus\{0\}$ is a difference within a class exactly once. If $I_a-I_b=I_{a'}-I_{b'}$ with $a,a'\in C$, $b\ne b'\in C'$, then $I_a-I_{a'}=I_b-I_{b'}\ne0$ is a difference within $C$ and within $C'$, which is impossible. So the ten values $I_a-I_b$ are different, a contradiction.
+
+(4) By (3) and a translation of $s$ by a constant vector (which does not change $E$) we may assume $I_a=p^{k-1}i_a$ with $i_a\in\Z_p$. Write $\zeta_{m'}^{\mu_a}=e(y_a)$, where $\mu_a$ is the $\Z_{m'}$-component of $s_a$. The terms of $E$ have $p$-component in $H$, and with $c=p^{k-1}j$ we get $B_c=[j=0]+\sum_{a\ne b,\ i_a-i_b=j}e(y_a-y_b)=A_0$ for all $j\in\Z_p$. Since $43<2p$, some $j$ is a difference of exactly one ordered pair, so $A_0$ is a root of unity; $A_0=B_0$ is real, so $A_0=\pm1$. Moreover $pA_0=\sum_cB_c=|\alpha(\pi(s))|^2-6\ge-6$, so $A_0=1$, and $(i,y)$ solves~\eqref{eq:star}. This contradicts Proposition~\ref{p:star}.
+
+Finally, $\pi$ is a homomorphism, so $\pi(x)-\pi(x')=\pi(x-x')\in S_{m'}$ for $x\ne x'$ in $X$; in particular $\pi(x)\ne\pi(x')$, as $0\notin S_{m'}$.
+\end{proof}
+
+For $p\ge47$ step (2) alone gives the contradiction, and for $p=43$ step (4) leads to a planar difference set of order $6$; only $23\le p\le41$ needs the computation. For $p\le19$ the first statement of Theorem~\ref{t:drop} is false: $S_{156}$ ($p=13$) contains elements $s$ with $\pi(s)\notin S_{12}$ ($8$ of its $368$ classes under $\mathrm{Sym}(7)$ and translations). For $p=11,17,19$ there are no such elements in $S_{12p}$, but an extension of the theorem would have to cover all $m'$.
+
+\begin{corollary}\label{c:smooth}
+Let $m_0$ be the largest divisor of $m$ all of whose prime factors are at most $19$. If there is a solution for $m$, there is one for $m_0$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{t:drop} to the prime factors $p\ge23$ of $m$ one after the other.
+\end{proof}
+
+\subsection{Computation}
+The programs are in \texttt{code/d7-roots/} of the repository.
+\begin{theorem}[computer-assisted]\label{t:d7}
+For $m\le240$ and for $m=360$ there is no clique of size $43$ in $(G_m,S_m)$. Hence, by Corollary~\ref{c:smooth}, there is no endpoint ETF in $\C^7$ whose entries are, up to phases, $m$-th roots of unity, whenever the $19$-smooth part of $m$ is at most $240$ or divides $360$.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be a clique of size $43$ with $0\in X$, let $0\ne x\in X$, and let $r$ be the representative of the $\Sigma_m$-orbit of $x$ in a fixed list of representatives. Replacing $X$ by $gX$ with $g\in\Sigma_m$, $gx=r$, we get a clique containing $0$ and $r$. Its other $41$ elements lie in
+\[V(r)=\{v\in S_m\setminus\{r\}:\ v-r\in S_m\},\]
+and form a clique in the graph on $V(r)$ in which $v,w$ are adjacent if $v-w\in S_m$. Every vertex of a clique of size $41$ has degree at least $40$ in it, so the clique lies in the $40$-core of this graph (the largest induced subgraph of minimum degree $\ge40$, obtained by repeatedly deleting vertices of degree $<40$). The program computes $S_m$, a set of orbit representatives, and for each representative the $40$-core of $V(r)$. In all cases listed below every core is empty; this proves the first statement for these $m$. For the remaining $m\le240$, $S_m=\emptyset$: for $m\le100$ by the computation, and for $100<m\le240$ by Proposition~\ref{p:sc2} (in this range exactly the $81$ values of $m$ not covered by Proposition~\ref{p:sc2} were computed).
+
+Membership in $S_m$ is decided exactly: after a floating-point filter, $\gamma=\alpha\bar\alpha-6$ is reduced modulo the polynomial $\Phi_m$ (first program) or modulo several primes $q\equiv1\pmod m$ with $\prod q>43^{\varphi(m)}$ (second program; all conjugates of $\gamma$ have absolute value at most $43$, so $\gamma\in\mathfrak q_1\cdots\mathfrak q_t$ forces $N(\gamma)=0$). The exact test is necessary: for $m=60$ there are $8742$ elements with $\bigl||\alpha|^2-6\bigr|<10^{-3}$ not in $S_m$, the closest at distance $4.3\cdot10^{-6}$.
+
+The values of $m$ with $S_m\ne\emptyset$ and the sizes are:
+\begin{center}\small
+\begin{tabular}{rrr|rrr|rrr}
+$m$ & $|S_m|$ & orbits & $m$ & $|S_m|$ & orbits & $m$ & $|S_m|$ & orbits\\\hline
+12$^*$ & 38\,640 & 6 & 90$^*$ & 624\,960 & 18 & 180 & 3\,440\,640 & 73\\
+20$^*$ & 75\,600 & 4 & 96$^*$ & 1\,676\,640 & 75 & 189 & 20\,160 & 1\\
+21$^*$ & 20\,160 & 1 & 100$^*$ & 478\,800 & 6 & 192 & 3\,450\,720 & 96\\
+24$^*$ & 346\,080 & 33 & 105 & 20\,160 & 1 & 200 & 1\,002\,960 & 13\\
+30$^*$ & 322\,560 & 15 & 108 & 683\,760 & 18 & 204 & 1\,328\,880 & 13\\
+36$^*$ & 199\,920 & 12 & 120$^*$ & 3\,808\,560 & 118 & 210 & 1\,280\,160 & 22\\
+40$^*$ & 196\,560 & 9 & 126 & 50\,400 & 2 & 216 & 3\,894\,240 & 81\\
+42$^*$ & 50\,400 & 2 & 132 & 845\,040 & 13 & 220 & 1\,083\,600 & 8\\
+48$^*$ & 789\,600 & 54 & 140 & 680\,400 & 8 & 228 & 1\,490\,160 & 13\\
+60$^*$ & 1\,424\,640 & 51 & 144 & 2\,563\,680 & 91 & 231 & 20\,160 & 1\\
+63$^*$ & 20\,160 & 1 & 147 & 20\,160 & 1 & 234 & 40\,320 & 1\\
+72$^*$ & 1\,233\,120 & 57 & 150 & 927\,360 & 18 & 240 & 7\,235\,760 & 171\\
+78$^*$ & 40\,320 & 1 & 156 & 1\,046\,640 & 14 & 360 & 10\,662\,960 & 182\\
+80$^*$ & 398\,160 & 12 & 160 & 801\,360 & 15 & &&\\
+84$^*$ & 572\,880 & 15 & 168 & 3\,057\,600 & 69 & &&\\
+\end{tabular}
+\end{center}
+Here ``orbits'' is the number of $\Sigma_m$-orbits on $S_m$, and $^*$ marks the values recomputed by the second program (below). The largest degree in a graph $V(r)$ is $32$ for $m=12$, $38$ for $m=24$, and $40$ for $m=120$, $240$ and $360$ (for $m=120$ in two orbits, with $|V(r)|=132$); in these cases the $40$-core is nevertheless empty.
+\end{proof}
+
+The second program was written without looking at the first. Both use the reduction above, but they normalize the multisets differently (largest cyclic gap last, resp.\ smallest entry $0$ with the last entry solved from the partial sum $P$ and the pruning $\bigl||P|-\sqrt6\bigr|\le$ number of remaining entries), and they use the two different exact tests above. They agree on $S_m=\emptyset$ for the other $m\le100$, and on $|S_m|$, the number of orbits, the largest degrees and the empty cores for all $m$ marked $^*$. A third program, written independently from both, confirmed $|S_m|$ and the empty cores for $m=12,20,24$.
+
+\subsection{Positive controls}
+The same programs, with $7,6,43,40$ replaced by $d,d-1,N,N-3$, find all cliques of size $N$ containing $0$ and an orbit representative, for
+\begin{center}\small
+\begin{tabular}{c|c|l}
+$d$ & $N$ & $m$\\\hline
+$3$ & $7$ & $7,14,42$\\
+$4$ & $13$ & $13,26,39,52$\\
+$5$ & $21$ & $21,42,63,84$\\
+$6$ & $31$ & $31,62$
+\end{tabular}
+\end{center}
+In every case cliques exist, and every clique found is a subgroup of $G_m$, i.e.\ comes from a planar difference set in $\Z_N$ (the Singer difference sets of orders $2,3,4,5$). No clique that is not a group occurs, although most orbits of $S_m$ contain no difference of a group solution (for example, a group of order $21$ meets at most $3$ of the $16$ orbits for $d=5$, $m=84$). This is evidence for Conjecture~A of~\cite{Kob26d} in these dimensions, restricted to entries that are roots of unity of these orders.
+
+\begin{remark}
+We do not know whether finitely many $m$ suffice for $d=7$. An argument with $p$-adic valuations of linear forms suggests that for every prime $p$ there is $K_p$ such that a solution for $p^km'$ with $k\ge K_p$ gives one for $p^{k-1}m'$, but the bound is of order $10^5$ for $p=2$ and is useless for computation; we do not use it. For $p\in\{11,13,17,19\}$ and $k\ge2$, the only possible reduction is $\pi$, but we could not exclude that a clique contains a pair $x,x'$ with $\pi(x-x')\notin S_{m'}$.
+\end{remark}
+
+\begin{thebibliography}{99}
+\bibitem{BRC} R.~H.~Bruck and H.~J.~Ryser, \emph{The nonexistence of certain finite projective planes}, Canad.\ J.\ Math.\ 1 (1949), 88--93.
+\bibitem{LL00} T.~Y.~Lam and K.~H.~Leung, \emph{On vanishing sums of roots of unity}, J.\ Algebra 224 (2000), 91--109.
+\bibitem{PR98} B.~Poonen and M.~Rubinstein, \emph{The number of intersection points made by the diagonals of a regular polygon}, SIAM J.\ Discrete Math.\ 11 (1998), 135--156.
 \bibitem{BL15} M.~A.~Bennett and A.~Levin, \emph{The Nagell--Ljunggren equation via Runge's method}, Monatsh.\ Math.\ 177 (2015), 15--31; arXiv:1312.4037.
 \bibitem{BM02} Y.~Bugeaud and M.~Mignotte, \emph{L'\'equation de Nagell--Ljunggren $\frac{x^n-1}{x-1}=y^q$}, Enseign.\ Math.\ (2) 48 (2002), 147--168.
 \bibitem{Gl90} D.~Gluck, \emph{A note on permutation polynomials and finite geometries}, Discrete Math.\ 80 (1990), 97--100.

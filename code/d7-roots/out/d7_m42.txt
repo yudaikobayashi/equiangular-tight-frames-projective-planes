@@ -1,0 +1,4 @@
+d=7 m=42 N=43 |S|=50400 classes=16 orbits=2 (float candidates 100, rejected exactly 0)
+orbit 0 rep=(0,0,1,12,14,19,36) |V|=8 maxdeg=0 core=0 solutions=0 groups=0
+orbit 1 rep=(0,2,6,8,12,24,32) |V|=13 maxdeg=0 core=0 solutions=0 groups=0
+RESULT d=7 m=42 |S|=50400 orbits=2 maxdeg=0 solutions=0 groups=0 nongroup=0 time=6.2s

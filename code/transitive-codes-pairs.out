@@ -1,0 +1,7 @@
+f=x**10 + x**7 + x**6 + x**5 + x**4 + x**3 + 1 | u left=0 | words c used=9
+f=x**10 + x**8 - x**7 - x**5 - x**3 + x**2 + 1 | u left=0 | words c used=11
+f=x**10 - x**8 + x**7 - x**6 + x**5 - x**4 + x**3 - x**2 + 1 | u left=0 | words c used=13
+f=x**10 + x**9 - x**8 + x**7 - x**6 - x**5 - x**4 + x**3 - x**2 + x + 1 | u left=0 | words c used=8
+f=x**10 + x**9 - x**8 - x**7 - x**6 - x**4 - x**3 - x**2 + x + 1 | u left=0 | words c used=15
+f=x**10 - x**9 + x**8 - x**7 + x**5 - x**3 + x**2 - x + 1 | u left=0 | words c used=10
+ALL OK

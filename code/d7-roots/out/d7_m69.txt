@@ -1,0 +1,2 @@
+d=7 m=69 N=43 |S|=0 classes=0 orbits=0 (float candidates 14, rejected exactly 14)
+RESULT d=7 m=69 |S|=0 orbits=0 maxdeg=0 solutions=0 groups=0 nongroup=0 time=25.9s

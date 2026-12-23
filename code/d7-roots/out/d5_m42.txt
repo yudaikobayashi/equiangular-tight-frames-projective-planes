@@ -1,0 +1,12 @@
+d=5 m=42 N=21 |S|=4160 classes=44 orbits=10 (float candidates 201, rejected exactly 0)
+orbit 0 rep=(0,0,0,14,28) |V|=568 maxdeg=36 core=37 solutions=2 groups=2
+orbit 1 rep=(0,0,1,15,29) |V|=180 maxdeg=6 core=0 solutions=0 groups=0
+orbit 2 rep=(0,0,2,16,30) |V|=168 maxdeg=0 core=0 solutions=0 groups=0
+orbit 3 rep=(0,0,6,12,24) |V|=31 maxdeg=24 core=19 solutions=1 groups=1
+orbit 4 rep=(0,0,7,14,21) |V|=262 maxdeg=12 core=0 solutions=0 groups=0
+orbit 5 rep=(0,0,7,21,35) |V|=336 maxdeg=12 core=0 solutions=0 groups=0
+orbit 6 rep=(0,1,7,14,22) |V|=92 maxdeg=0 core=0 solutions=0 groups=0
+orbit 7 rep=(0,1,7,22,35) |V|=94 maxdeg=0 core=0 solutions=0 groups=0
+orbit 8 rep=(0,1,9,12,29) |V|=14 maxdeg=5 core=0 solutions=0 groups=0
+orbit 9 rep=(0,2,8,28,32) |V|=37 maxdeg=24 core=19 solutions=1 groups=1
+RESULT d=5 m=42 |S|=4160 orbits=10 maxdeg=36 solutions=4 groups=4 nongroup=0 time=1.9s

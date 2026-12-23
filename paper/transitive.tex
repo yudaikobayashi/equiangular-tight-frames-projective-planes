@@ -210,7 +210,241 @@ As a control, the tests (1), (4) were applied to the values $d\le33$ for which c
 The program does not verify Gordon's theorem. Theorem~\ref{thm:300} says nothing about ETFs without a transitive group.
 \end{remark}
 
-\begin{thebibliography}{9}
+\section*{Transitive symmetry groups for $d\le1000$}
+We keep the notation of the previous section: $X$ is an endpoint ETF in $\C^d$ with a transitive symmetry group, $G=G_0$, $M=K_0$, $A=\widehat M$, $L=G/M\subseteq S_d$ (the action on the lines $\C u_k$), $r=N/|M|$, $D=\sum_k[\chi_k]\in\Z[A]$ with coefficients $m_c$, the classes of Lemma~\ref{lem:cls}, and $C=C_G(M)$. Put $n=d-1$. For an element $g$ we write $t(g)$ for the number of lines $\C u_k$ fixed by $g$. When $n$ is not a square we replace $G$ by the subgroup $H$ of Lemma~\ref{lem:hall}, as before.
+
+\begin{theorem}\label{thm:1000}
+Let $3\le d\le1000$. If there is an endpoint ETF in $\C^d$ with a transitive symmetry group, then $d-1$ is a prime power.
+\end{theorem}
+
+The proof uses the classification of finite simple groups (CFSG) for $d\in\{325,677,785,901\}$, and nowhere else; see Remark~\ref{rem:cfsg}. As for Theorem~\ref{thm:300}, the case $r=1$ is Gordon's theorem~\cite{Gor94}.
+
+\subsection*{Four further lemmas}
+
+\begin{lemma}\label{lem:R2}
+Let $g\in G$ be represented by $U=P_\sigma\Delta$, with $P_\sigma u_k=u_{\sigma k}$, and put $\alpha(a)=g^{-1}ag$ for $a\in M$. Then $\chi_{\sigma k}=(\chi_k\circ\alpha)\,\chi_{\sigma1}$ for all $k$. In particular $\sigma$ maps classes to classes of the same size.
+\end{lemma}
+\begin{proof}
+For $a=\operatorname{diag}(a_k)$ we have $U^{-1}aU=P_\sigma^{-1}aP_\sigma=\operatorname{diag}(a_{\sigma k})$, so $\chi_k(\alpha(a))=a_{\sigma k}/a_{\sigma1}=\chi_{\sigma k}(a)/\chi_{\sigma1}(a)$.
+\end{proof}
+
+\begin{lemma}[descent]\label{lem:descent}
+Let $p\nmid t$ be a prime and $E$ a multiset of $t$ elements of $\Z_p$ with $|\psi(E)|^2=t-1$ for all $\psi\ne1$. Let $\ell_1,\dots,\ell_s$ be prime divisors of $t-1$ of even order modulo $p$, $v_{\ell_i}(t-1)=2e_i$ (Lemma~\ref{lem:sc}), and $Q=\prod_i\ell_i^{e_i}$. Then $E=c\,\Z_p+Q\,E'$ with an integer $1\le c<Q$ prime to $Q$ and a multiset $E'$ of $(t-cp)/Q$ elements with $|\psi(E')|^2=(t-1)/Q^2$ for all $\psi\ne1$.
+\end{lemma}
+\begin{proof}
+By the proof of Lemma~\ref{lem:sc}, $\psi(E)\equiv0$ modulo $\ell_i^{e_i}$ for each $i$, hence modulo $Q$, in $\Z[\zeta]$. As $\psi(E)=\sum_{x\ne0}(E(x)-E(0))\zeta^x$ and $\zeta,\dots,\zeta^{p-1}$ is a $\Z$-basis of $\Z[\zeta]$, all coefficients $E(x)$ are congruent modulo $Q$; let $c$ be their residue in $[0,Q)$. If $\ell_i\mid c$, then $\ell_i\mid t$, which is impossible since $\ell_i\mid t-1$. Finally $\psi(\Z_p)=0$.
+\end{proof}
+Lemma~\ref{lem:descent} is applied to the image of $D$ in a quotient of $A$ of order $p$, for a prime $p\mid|M|$, as in Lemma~\ref{lem:sc}. Since $\sum_xE'(x)^2=\big(|E'|^2+(p-1)(t-1)/Q^2\big)/p$, this sum must be an integer between $\lceil|E'|^2/p\rceil$ and $|E'|^2$ with the parity of $|E'|$.
+
+\begin{theorem}[one large class]\label{thm:oneclass}
+Suppose that exactly one class $B$ has $m=|B|\ge2$ elements. Then $r=m^2-m+1$, the lines spanned by the vectors $x_B=(x_k)_{k\in B}$, $x\in X$, form an endpoint ETF of $r$ vectors in $\C^m$, and the image of $G$ in the unitary group of $\operatorname{span}\{u_k:k\in B\}$ permutes them transitively.
+\end{theorem}
+\begin{proof}
+Let $x,y\in X$ lie in different $M$-orbits, $x=(\xi_k)/\sqrt d$, $y=(\eta_k)/\sqrt d$, so that $|\xi_k|=|\eta_k|=1$ by flatness, and put $w_c=\sum_{k\in c}\bar\xi_k\eta_k$ for each class $c$. For $a\in M$ the lines of $x$ and $ay$ are distinct, so $\frac{d-1}{d^2}=|\langle x,ay\rangle|^2=\frac1{d^2}|\sum_c\chi_c(a)w_c|^2$, where $\chi_c$ is the common value of $\chi_k$, $k\in c$. The $\chi_c$ are distinct characters of $M$, so averaging over $a\in M$ gives $\sum_c|w_c|^2=d-1$. The $d-m$ classes of size $1$ have $|w_c|=1$, so $|w_B|^2=m-1$. By Lemma~\ref{lem:D}, $\sum_cm_c^2=d+r-1$, i.e.\ $d-m+m^2=d+r-1$, and $r=m^2-m+1$.
+Replacing $y$ by $ay$ multiplies $y_B$ by a scalar, as $\chi_k(a)$ is constant on $B$; so each $M$-orbit gives one line $\C x_B$, and we get $r$ unit vectors $x_B/\sqrt m$ with $|\langle\cdot,\cdot\rangle|^2=(m-1)/m^2$ for distinct orbits. This is Welch's bound $(r-m)/(m(r-1))$ for $r=m^2-m+1$ vectors in $\C^m$, so they form an equiangular tight frame (the lines are distinct as $(m-1)/m^2<1$). By Lemma~\ref{lem:R2} the only class of size $m$ is $G$-invariant, so every $g=P_\sigma\Delta\in G$ maps $\operatorname{span}\{u_k:k\in B\}$ to itself and $(gx)_B=(P_\sigma\Delta)|_B\,x_B$. Since $G$ is transitive on $X$, its image is transitive on the $r$ lines.
+\end{proof}
+
+\begin{lemma}\label{lem:cauchy}
+Let $a=|M|$. Then $m_c\le\frac da+\sqrt{\frac{a-1}a\big(d+r-1-\frac{d^2}a\big)}$ for every class, and every orbit of $C/M$ on the lines $\C u_k$ lies in one class.
+\end{lemma}
+\begin{proof}
+Over all $c\in A$ (with $m_c=0$ allowed) we have $\sum_c(m_c-\frac da)=0$ and $\sum_c(m_c-\frac da)^2=d+r-1-\frac{d^2}a$ by Lemma~\ref{lem:D}; and $x_1^2\le\frac{a-1}a\sum_ix_i^2$ if $\sum_{i=1}^ax_i=0$, by Cauchy's inequality. The second assertion is Lemma~\ref{lem:cls}.
+\end{proof}
+
+\begin{lemma}[semiregular centraliser]\label{lem:creg}
+Let $|M|>1$, and let $Q_0$ be the set of primes dividing $N$ if $n$ is not a square, and the set of primes $q\le d$ otherwise. Suppose that for no $q\in Q_0$ there is a $t\equiv d\pmod q$ allowed by Lemma~\ref{lem:elt}(a) with $|M|\mid t^2-t+1$. Then $C$ acts semiregularly on $X$ and $|C/M|$ divides $r$. If moreover $q$ is a prime with $q\mid r$, $q\nmid|M|\,|\Aut M|$, $v_q(r)\le2$, and $1$ is the only divisor of $r/q^{v_q(r)}$ which is $\equiv1\pmod q$, we have a contradiction.
+\end{lemma}
+\begin{proof}
+If $c\in C$, $c\ne1$, fixes $x\in X$, then so does a power $g$ of $c$ of prime order $q$, and $g\notin M$ by Lemma~\ref{lem:basic}(b). Since $g\notin M$, $q\le d$, and $q\in Q_0$ by Lemma~\ref{lem:hall} if $n$ is not a square. By Lemma~\ref{lem:fix} $g$ has $f=t^2-t+1$ fixed points, and $t$ satisfies the inequalities of Lemma~\ref{lem:elt}(a), whose proof does not use $q\nmid d$. As $g$ centralises $M$, $M$ permutes the fixed points of $g$, semiregularly; so $|M|$ divides $t^2-t+1$, contrary to the hypothesis. So $C$ is semiregular; as $C\trianglelefteq G$ and $G$ is transitive, all $C$-orbits have $|C|$ elements, and $|C|$ divides $N$.
+Since $r\mid|L|=|C/M|\,|G/C|$ (Lemma~\ref{lem:hall}) and $G/C\subseteq\Aut M$ (Lemma~\ref{lem:cls}), $v_q(|C/M|)=v_q(r)$. The number of Sylow $q$-subgroups of $C/M$ is $\equiv1\pmod q$ and divides $r/q^{v_q(r)}$, so it is $1$. This Sylow subgroup has order $q$ or $q^2$, so it is abelian; it is characteristic in $C/M\trianglelefteq L$, hence normal in $L$. Its preimage in $G$ lies in $C$, so it is $M\times Q$ with $Q$ characteristic; $Q$ is a normal abelian Sylow $q$-subgroup of $G$ ($q\nmid|G/C|$), and $Q\not\subseteq M$, contrary to Lemma~\ref{lem:sylow}.
+\end{proof}
+
+\subsection*{The computation}
+The program \texttt{code/transitive-exclusion-1000.py} loads \texttt{code/transitive-exclusion.py} unchanged and applies its tests (1)--(5) to every $d\le1000$ with $d-1$ not a prime power; to the cases $(d,|M|,A)$ with $|M|>1$ left over it applies four more tests:
+\begin{enumerate}
+\item[(6)] Lemma~\ref{lem:descent}, with all primes $\ell\mid n$ of even order modulo $p$, for each prime $p\mid|M|$;
+\item[(7)] if $|M|=p$ is prime and (6) leaves only $c=1$ with $(d-1)/Q^2=|E'|^2$, then $|\psi(E')|=|E'|$ forces $E'=|E'|\,[g]$, so $D=A+Q|E'|[g]$ has one class of size $m=1+Q|E'|\ge2$; Theorem~\ref{thm:oneclass} and Theorem~\ref{thm:300} exclude this if $m\le300$ and $m-1$ is not a prime power;
+\item[(8)] Lemma~\ref{lem:creg};
+\item[(9)] test (5), with the length $s$ of an orbit of $C/M$ bounded also by Lemma~\ref{lem:cauchy}.
+\end{enumerate}
+(Two subroutines of the original program, the closure of the multiplier group and the dynamic programme for test (3), are replaced by faster ones with the same output; this was checked on several hundred inputs.)
+There are $219$ values $d\le300$ and $586$ values $301\le d\le1000$ with $d-1$ not a prime power; the run takes about a minute (\texttt{code/transitive-exclusion-1000.out}). For $d\le300$ the output agrees with that of the original program, except that test (6) now also excludes $d=101$, $|M|=37$ (here $Q=10$ from $\ell=2,5$, and $101-37c\equiv0\pmod{10}$ has no solution with $c\in\{1,3,7,9\}$). For $301\le d\le1000$ the new tests exclude
+$d=325$, $|M|=307$ and $d=485$, $|M|=463$ by (7), with $m=19$ and $m=23$;
+$d=677$, $|M|\in\{37,111,1147\}$ by (6) ($Q=26$, $c\equiv19\pmod{26}$, $37\cdot19>677$);
+$d=563,719$, $|M|=7$ by (9) ($m_c\le100$, resp.\ $125$, so an orbit of $C/M$ on which $61$ acts has length $61$);
+$d=803$, $|M|=337$; $d=901$, $|M|\in\{67,469,871,1273\}$; and $d=677$, $|M|\in\{93,217\}$ by (8).
+The following cases are left, and are treated below:
+\begin{itemize}
+\item $d\in\{521,563,566,656,719,767\}$ and $M=1$ ($n$ not a square);
+\item $d\in\{325,785\}$ and $M=1$ ($n=18^2,28^2$);
+\item $d=437$, $|M|=27219$;
+\item $d=901$, $|M|\in\{1,7,13,19,49,91,133\}$ (both groups of order $49$);
+\item $d=677$, $|M|\in\{1,3,7,19,21,31,57,133\}$.
+\end{itemize}
+
+\subsection*{The case $d=437$, $|M|=27219$}
+Here $N=3\cdot7\cdot43\cdot211$, $n=2^2\cdot109$, $|M|=3\cdot43\cdot211$, $A\cong\Z_3\times\Z_{43}\times\Z_{211}$ and $r=7$. By Lemma~\ref{lem:mult} with $n_1=109>r$ the translate of $D$ with sum $0$ is invariant under $H=\langle109\rangle\subseteq(\Z/27219)^\times$, of order $105$; as $109\equiv1\pmod3$, $H$ acts trivially on $\Z_3$, and its images in $\Z_{43}^\times$ and $\Z_{211}^\times$ have orders $21$ and $35$. So $H$ fixes the three points of $\Z_3\times0\times0$, and its other orbits have at least $21$ elements. As $\sum_cm_c(m_c-1)=r-1=6$, the coefficients on the other orbits are $0$ or $1$, and the coefficients at the fixed points are $(3,\le1,\le1)$ or $(2,2,2)$ up to order; their sum is $F\in\{3,4,5,6\}$.
+Let $E=e_0[0]+e_1\,\square+e_2\,\boxtimes$ be the image of $D$ in $\Z_{43}$, where $\square$ and $\boxtimes$ are the sets of nonzero squares and non-squares (the image of $H$ is the group of squares). With the Gauss periods $\frac{-1\pm\sqrt{-43}}2$, the condition $|\psi(E)|^2=436$ becomes $(2e_0-s)^2+43(e_1-e_2)^2=1744$, $s=e_1+e_2$, and $e_0+21s=437$. Since $1744-43u^2$ is a square only for $u=6$, we get $2e_0-s=\pm14$, so $s=20$ and $e_0=17$. But $e_0$ is the sum of the coefficients of $D$ on $\Z_3\times0\times\Z_{211}$, where the orbits of $H$ are the three fixed points and $18$ orbits of size $35$; so $e_0\equiv F\pmod{35}$, a contradiction.
+
+\subsection*{The cases $d=325$ and $d=785$, $M=1$}
+\begin{proposition}\label{prop:onecycle}
+Let $(d,p,q_0)=(325,307,17)$ or $(785,757,27)$, and $M=1$. Then there is no endpoint ETF in $\C^d$ with a transitive symmetry group.
+\end{proposition}
+\begin{proof}
+Here $N=7^3\cdot307$, resp.\ $3\cdot271\cdot757$, and $G=L$. Lemma~\ref{lem:elt}, evaluated exactly, gives: an involution has $t\le19$, resp.\ $t\le29$; an element of order $3$ (for $d=325$) has $t\in\{1,4,7,10,13\}$; an element of order $7$ (for $d=785$) has $t\in\{1,8\}$; an element of order $p$ is a single $p$-cycle. (Since $2,3\nmid N$, resp.\ $2,7\nmid N$, case (b) does not occur for these orders. A double transposition has $t=d-4$, which is excluded by Welch's inequality.)
+Let $g\in G$ have order $p$, let $O$ be the orbit of $L$ containing the support $\Gamma$ of $g$, and $\Delta\subseteq O$ the smallest block of $L$ containing $\Gamma$. As $|\Delta|$ divides $|O|\le d$ and $|\Delta|\ge p>d/2$, $\Delta=O$; put $\delta=|O|$. $L$ is primitive on $O$: if $g$ moved a block of size $b\ge2$, it would move $pb>d$ lines, and if it fixed all blocks, $\Gamma$ would lie in a block of size at most $\delta/2<p$. Let $K$ be the normal closure of $g$ in $L$. It acts trivially outside $O$ and faithfully on $O$, it is transitive on $O$, and it is primitive by the same argument.
+If $\delta\ge p+3$, then $L^O\supseteq A_\delta$ by Jordan's theorem~\cite{Jor73}, \cite[Theorem~13.9]{Wie64}, so $K\supseteq A_\delta$, and $K$ contains a double transposition, which is excluded.
+If $\delta=p+2$, then $K$ is $3$-transitive by Jordan's theorem~\cite[Th\'eor\`eme~I]{Jor71}, \cite[Theorem~13.1]{Wie64}, since $\langle g\rangle$ fixes $2$ points and is primitive on $\Gamma$. If $\delta=p+1$, then $K$ is $2$-transitive, since the stabiliser of the point of $O\setminus\Gamma$ contains $g$. In both cases $\delta\in\{308,309\}$, resp.\ $\{758,759\}$, is not a prime power, and by the classification of the $2$-transitive groups (CFSG)~\cite{Cam81}, \cite[\S7.7]{DM96} either $K\supseteq A_\delta$, excluded as before, or $\delta=p+1$ and $\mathrm{PSL}(2,p)\le K\le\mathrm{PGL}(2,p)$. In the latter case an element of order $3$, resp.\ $7$, of a split torus of $\mathrm{PSL}(2,p)$ ($3\mid\frac{p-1}2$, resp.\ $7\mid\frac{p-1}2$) fixes exactly $2$ points of the projective line, so $t=(d-p-1)+2=19$, resp.\ $29$, which is excluded.
+If $\delta=p$, then by Burnside's theorem~\cite{Bur11} either $K\le\mathrm{AGL}(1,p)$ or $K$ is $2$-transitive with a nonabelian simple socle $T$~\cite[Theorem~4.1B]{DM96}. In the second case $T$ is transitive, so it has a subgroup of index $p$, and by Guralnick's theorem~\cite[Theorem~1]{Gur83} (CFSG) $T=A_p$ or $T=\mathrm{PSL}(3,q_0)$ acting on the points or lines of the projective plane, $p=q_0^2+q_0+1$. The first is excluded as before. In the second, an involution of $T$ fixes $q_0+2$ points (a point and the $q_0+1$ points of a line), so $t=(d-p)+q_0+2=37$, resp.\ $57$, which is excluded. So $K\le\mathrm{AGL}(1,p)$, and $\langle g\rangle$ is characteristic in $K$, hence normal in $L=G$. As $v_p(d!)=1$, it is a normal abelian Sylow subgroup, contrary to Lemma~\ref{lem:sylow}.
+\end{proof}
+
+\subsection*{The cases $M=1$ with $n$ not a square}
+Let $d\in\{521,563,566,656,719,767\}$ and $M=1$. By Lemma~\ref{lem:hall}, $G$ acts faithfully on the $d$ lines, $|G|$ is odd, every prime divisor of $|G|$ lies in $\pi=\{p:p\mid N\}$, and $N\mid|G|$. For $q\in\pi$ let $K_q(d)$ be the set of $k$ for which $t=d-kq$ is allowed by Lemma~\ref{lem:elt} (function \texttt{F\_q} of the program); an element of order $q$ of $G$ is a product of $k\in K_q(d)$ disjoint $q$-cycles. For an orbit $O$ of $G$ on the lines, $G^O$ denotes the induced group. All $d$ are $\equiv2\pmod3$, so $3\in\pi$.
+
+\emph{Large primes.} Call $P\in\pi$ \emph{large} if $P^2>d$ and $P\nmid p^j-1$ for all $p\in\pi$ and $j\ge1$ with $p^j\le d$. Let $P$ be large and $O$ an orbit with $P\mid|G^O|$; let $S_P$ be the union of these orbits. Take a maximal chain of block systems of $G^O$. As $G^O$ is solvable, the group induced on the blocks of each step by the stabiliser of the block above is primitive and solvable, hence contained in $\mathrm{AGL}(k_i,p_i)$ with $p_i^{k_i}$ the degree of the step and $p_i\in\pi$; and $G^O$ embeds in the iterated wreath product of these groups. As $P$ is large, $P$ divides $|\mathrm{AGL}(k_i,p_i)|$ only if $p_i^{k_i}=P$, and this happens for exactly one step. Write $|O|=bPc$, where $b$ is the size of the blocks just below this step and $c$ the number of blocks just above it. The groups of the steps above have order prime to $P$, so a $P$-element $g$ fixes each of the $c$ upper blocks; in each upper block it permutes the $P$ blocks of size $b$ cyclically or trivially, and if it fixes all blocks of size $b$ it is trivial, since the steps below have order prime to $P$. Hence every $P$-element has order $P$, and has $bj$ cycles on $O$, where $j$ is the number of upper blocks in which it moves the blocks of size $b$. If some chain has $b=1$, then $G^O\le\mathrm{AGL}(1,P)\wr H'$ with $P\nmid|H'|$, and $G^O$ has a normal abelian Sylow $P$-subgroup $T_O$ (its intersection with $\Z_P^c$); we call $O$ \emph{good}, and \emph{bad} otherwise (then $b\ge3$ for every chain). If all orbits in $S_P$ are good, then $G\cap\prod_OT_O$ is a normal abelian Sylow $P$-subgroup of $G\le\prod_OG^O$, contrary to Lemma~\ref{lem:sylow}, since $P\mid N$ and $M=1$. Finally, $P\mid|O|$ for $O\subseteq S_P$, so $S_P\cap S_{P'}=\emptyset$ if $P,P'$ are large and $PP'>d$.
+
+\begin{lemma}[footprint]\label{lem:foot}
+If $P$ is large and the Sylow $P$-subgroups of $G$ are not normal and abelian, then $|S_P|\ge\min\big(bPc+P(k-bj)\big)$, the minimum over odd $\pi$-numbers $b\ge3$ and $c$ with $bPc\le d$, $1\le j\le c$, and $k=\min\{k\in K_P(d):k\ge bj\}$.
+\end{lemma}
+\begin{proof}
+There is a bad orbit $O$, of type $(b,c)$, and a $P$-element $g$ acting nontrivially on it, with $bj$ cycles on $O$. Its number of cycles is some $k\in K_P(d)$, $k\ge bj$, and the other $k-bj$ cycles lie in $S_P\setminus O$.
+\end{proof}
+
+We say that an orbit $O$ has \emph{type $3\cdot P$} if $|O|=3P$ and $G^O$ permutes $P$ blocks of size $3$ (necessarily primitively, $b=3$, $c=1$).
+\begin{lemma}[codes]\label{lem:codes}
+Let $P$ be large, $K\trianglelefteq G$ the subgroup generated by the $P$-elements, $O$ an orbit of type $3\cdot P$, and $R=S_P\setminus O$. Suppose that $K^{O'}$ has a normal abelian Sylow $P$-subgroup for every orbit $O'\subseteq R$, and that every nontrivial minimal ideal of $\mathbb F_3[x]/(x^P-1)$ contains a word whose weight is not in $K_3(d)$. Then we have a contradiction.
+\end{lemma}
+\begin{proof}
+$K$ acts trivially outside $S_P$, and on the set $\Sigma$ of blocks of $O$ as the group of translations $\Z_P$ (it lies in $\mathrm{AGL}(1,P)$ and is generated by elements of order $P$). Let $g\in K$ be a $P$-element acting as a $P$-cycle on $\Sigma$, number the blocks $\Sigma=\{g^i\Sigma_0\}$, let $\sigma_0$ be a $3$-cycle on the block $\Sigma_0$ (and trivial elsewhere), and $\sigma_i=g^i\sigma_0g^{-i}$; this is well defined as $g^P=1$. Let $B$ be the kernel of $K$ on $\Sigma$. Since $|G|$ is odd, $B^O\le\prod_i\langle\sigma_i\rangle\cong\mathbb F_3[x]/(x^P-1)$, where conjugation by $g$ is multiplication by $x$; so $B^O$ is an ideal $V$, and $K^O=V\langle g^O\rangle$.
+Let $K_1$ be the kernel of $K$ on $R$ and $C_1=(B\cap K_1)^O\subseteq V$. The map $B\to V/C_1$, $b\mapsto b^OC_1$, is onto and factors through $B/(B\cap K_1)\cong B^R$. The group $K^R\le\prod_{O'\subseteq R}K^{O'}$ has the normal abelian Sylow $P$-subgroup $T_R=K^R\cap\prod T_{O'}$, which contains $g^R$. For $b\in B$, $[g,b]\in B$ and $[g,b]^R\in T_R$; since $V/C_1$ is a $3$-group, the image of $[g,b]$ in it is trivial. So $(x-1)V\subseteq C_1$.
+The ring $\mathbb F_3[x]/(x^P-1)$ is semisimple and multiplicity free, so $V$ is a sum of minimal ideals, and every nontrivial minimal ideal $I\subseteq V$ satisfies $I=(x-1)I\subseteq C_1$. If $V$ contains such an $I$, take $c\in I$ whose weight $w$ is not in $K_3(d)$, and $z\in B\cap K_1$ with $z^O=c$. Then $z$ is trivial outside $O$, and on $O$ it is a product of $w$ disjoint $3$-cycles; so $z$ is an element of order $3$ of $G$ with $w\notin K_3(d)$ cycles, a contradiction. Otherwise $V$ consists of constant words, $K^O$ is abelian, and $K\cap(K^O\times T_R)$, with $K\le K^O\times K^R$, is a normal abelian Sylow $P$-subgroup of $K$. It is characteristic in $K$, hence normal in $G$, and it contains all $P$-elements of $G$; so it is a normal abelian Sylow $P$-subgroup of $G$, contrary to Lemma~\ref{lem:sylow}.
+\end{proof}
+
+For an orbit of type $3\cdot P$ call $V$ (as in the proof) its \emph{module}; the orbit is \emph{$K$-bad} if $V$ is not constant. Orbits which are good, or of type $3\cdot P$ with constant $V$, have $K^{O'}$ with a normal abelian Sylow $P$-subgroup.
+
+\begin{lemma}\label{lem:codes2}
+Lemma~\ref{lem:codes} remains true if $O$ is $K$-bad and $R$ contains one more $K$-bad orbit $O_2$ of type $3\cdot P$ (and the condition of Lemma~\ref{lem:codes} holds for the other orbits in $R$), provided that $\ker\lambda_1\ne\ker\lambda_2$, where $S\ni g$ is a Sylow $P$-subgroup of $K$ and $\lambda_1,\lambda_2\colon S\to\Z_P$ describe its action on the blocks of $O$ and $O_2$.
+\end{lemma}
+\begin{proof}
+Only the step $I\subseteq C_1$ changes. The group $S$ acts on $V$ by conjugation, $s$ as multiplication by $x^{\lambda_1(s)}$; so a nontrivial irreducible $S$-submodule of $V$ has kernel $\ker\lambda_1$. $V/C_1$ is an $S$-equivariant quotient of $B^R$, and the $S$-composition factors of the $3$-sections of $K^R$, computed from the $S$-invariant series $1\trianglelefteq V_2\trianglelefteq K^{O_2}$ and $1\trianglelefteq T_{O'}\trianglelefteq K^{O'}$, are trivial ($S$ acts trivially on $K^{O'}/T_{O'}$) or have kernel containing $\ker\lambda_2$ (on $V_2$). As $\ker\lambda_2\not\subseteq\ker\lambda_1$, no nontrivial irreducible submodule $I$ of $V$ maps nontrivially to $V/C_1$; so $I\subseteq C_1$.
+\end{proof}
+
+\begin{lemma}[computation]\label{lem:pairs}
+For each of the six nontrivial minimal ideals $I$ of $\mathbb F_3[x]/(x^{61}-1)$ (fields with $3^{10}$ elements) and each $u\in I\setminus0$ there is $c\in I$ with $\mathrm{wt}(c)+\mathrm{wt}(uc)\notin K_3(563)$.
+\end{lemma}
+This is checked by \texttt{code/transitive-codes.py pairs} (about five minutes): for each $I$, at most $15$ words $c$ suffice for all $3^{10}-1$ values of $u$.
+
+The weights used below (\texttt{code/transitive-codes.py words}): for $P=79$ and $P=31$ ($\operatorname{ord}_P3=P-1$) the only nontrivial minimal ideal consists of the words of sum $0$ and contains $x-1$, of weight $2$; for $P=97$ ($\operatorname{ord}_{97}3=48$) the two nontrivial minimal ideals are generated by $(x^{97}-1)/f_i$ of weights $32$ and $38$; for $P=61$ each of the six contains a word of weight $39$, $40$ or $44$ not in $K_3(563)$.
+
+\emph{$d=566$}, $N=3\cdot37\cdot43\cdot67$. The primes $37,43,67$ are large, with pairwise products $>566$. We have $K_{67}=\{2,6,8\}$, $3\in K_{43}$, $K_{37}=\{2,6,8,12,14\}$. If no Sylow subgroup for these primes is normal and abelian, Lemma~\ref{lem:foot} gives $|S_{67}|\ge201+3\cdot67=402$, $|S_{43}|\ge129$, $|S_{37}|\ge111+3\cdot37=222$, and $402+129+222>566$. So one of them is normal and abelian, contrary to Lemma~\ref{lem:sylow}.
+
+\emph{$d=767$}, $N=3\cdot37\cdot67\cdot79$. $37,67,79$ are large; $K_{37}=\{1,5,9,11,15,17,18,19\}$, $K_{67}=\{5,9,11\}$, $K_{79}=\{2,3,4,6,8,9\}$. As above $|S_{37}|\ge111+2\cdot37=185$ and $|S_{67}|\ge201+2\cdot67=335$, so $|S_{79}|\le247$. A bad orbit for $79$ has type $3\cdot79$ (the next possible length is $711$), and no other orbit fits into $S_{79}$; so $R=\emptyset$, and Lemma~\ref{lem:codes} with the word $x-1$ applies, as $2\notin K_3(767)$.
+
+\emph{$d=656$}, $N=3\cdot7^2\cdot37\cdot79$. $37,79$ are large; $K_{37}=\{2,6,8,12,14,15,16\}$, $K_{79}=\{1,3,5,6,8\}$. So $|S_{37}|\ge111+3\cdot37=222$ and $|S_{79}|\le434$. The possible bad orbits for $79$ have types $3\cdot79$ and $7\cdot79$; the latter needs $553+79=632$ lines, and two of the former $474$. So there is one bad orbit $O$, of type $3\cdot79$, the other orbits in $S_{79}$ are good, and Lemma~\ref{lem:codes} with $x-1$ applies, as $2\notin K_3(656)$.
+
+\emph{$d=719$}, $N=3\cdot7\cdot13\cdot31\cdot61$. $31,61$ are large; $K_{61}=\{1,9,11\}$. Every bad orbit type for $61$ ($3\cdot61$, $7\cdot61$, $9\cdot61$, $3\cdot61\cdot3$) leads to $|S_{61}|\ge549$, so $|S_{31}|\le170$; a bad orbit for $31$ has type $3\cdot31$ ($7\cdot31=217$), there is only one, and Lemma~\ref{lem:codes} with $x-1$ applies, as $2\notin K_3(719)$.
+
+\emph{$d=521$}, $N=3\cdot7^2\cdot19\cdot97$. $97$ is large and $K_{97}=\{3\}$. The orbits in $S_{97}$ have length $97$ or $291$, a bad one has type $3\cdot97$, and there is only one ($582>521$). Lemma~\ref{lem:codes} applies with the weights $32,38\notin K_3(521)$.
+
+\emph{$d=563$}, $N=3\cdot7\cdot13\cdot19\cdot61$. $61$ is large and $K_{61}=\{3,5,6,9\}$. The orbits in $S_{61}$ have length $61m$, $m\in\{1,3,7,9\}$, and the groups $G^O$ on them are $\{3,7,61\}$-groups; as $1\notin K_{19}$ and $19\mid|G|$, an element of order $19$ moves at least $38$ lines outside $S_{61}$, so $|S_{61}|\le525$. A bad orbit has type $3\cdot61$ (type $7\cdot61$ needs $427+2\cdot61$ lines, the others $549$), so there are at most two $K$-bad orbits. If there is none, $K$ and hence $G$ has a normal abelian Sylow $61$-subgroup, as at the end of the proof of Lemma~\ref{lem:codes}. If there is one, or two with different kernels, Lemmas~\ref{lem:codes} and~\ref{lem:codes2} apply with the words above. Suppose there are two, $O_1,O_2$, with $\ker\lambda_1=\ker\lambda_2=S_0$. A nontrivial element of $S_0$ fixes all blocks of $O_1,O_2$, hence acts trivially there, and has at least $3$ cycles in $R=S_{61}\setminus(O_1\cup O_2)$, of at most $159$ lines; so $S_0=1$ and $S=\langle g\rangle$ has order $61$. Then $k(g)=6$, $g$ is trivial on $R$, and so $R=\emptyset$. The kernel $B$ of $K$ on the blocks is an $x$-submodule of $(\mathbb F_3[x]/(x^{61}-1))^2$ with projections $V_1,V_2$, both not constant, and $K=B\langle g\rangle$. If $B$ contains $I\oplus0$ or $0\oplus I$ for a nontrivial minimal ideal $I$, the argument of Lemma~\ref{lem:codes} applies. Otherwise, by Goursat's lemma, the isotypic component of $B$ for some nontrivial $I$ is the graph $\{(c,uc):c\in I\}$ of an automorphism of the $\mathbb F_3[x]$-module $I$, i.e.\ multiplication by some $u\in I\setminus0$; its elements are elements of order $3$ of $G$ with $\mathrm{wt}(c)+\mathrm{wt}(uc)$ cycles, contrary to Lemma~\ref{lem:pairs}.
+
+\subsection*{The case $d=901$}
+Here $N=7^2\cdot13\cdot19\cdot67$ and $n=30^2$; Lemma~\ref{lem:hall} gives only $r\mid|L|$. $|M|$ is odd, as it divides $N$, so every involution of $L$ is the image of an involution of $G$ with the same permutation. Put $\Pi=\{2,3,5,7,11,13,17,19,23,29,31,53,67\}$.
+
+\emph{Elements of prime order.} Let $g\in G\setminus M$ have prime order $q$. For $q\nmid d$ we use Lemma~\ref{lem:elt}; for $q\in\{17,53\}$ ($q\mid d$, $q\nmid N$) Lemma~\ref{lem:fix} gives $f=t^2-t+1>0$, and the bounds of Lemma~\ref{lem:elt}(a) hold with the same proof. An exact computation gives: $q\in\Pi$; if $g$ fixes an element of $X$, then $t\le31$; elements of order $2$ always fix an element of $X$; an element of order $67$ fixes no element of $X$, and is a product of $k\in\{1,7,11,13\}$ cycles of length $67$ (case (a) is empty; $k=2$, $t=767$, is excluded by Lemma~\ref{lem:sc} with $\ell=2$, as $\operatorname{ord}_{67}2=66$ and $v_2(766)=1$). Consequences:
+(F1) an element $\ne1$ of $G$ with a fixed point in $X$ fixes at most $31$ lines (a power of prime order fixes the same point and at least the same lines, and is not in $M$);
+(F2) $67\nmid|G_x|$, so $v_{67}(|G|)=1$;
+(F3) every prime divisor of $|G|=|M|\,|L|$ lies in $\Pi$;
+(F4) a normal subgroup $E$ of $G$ all of whose elements of prime order lie in $M$, have order $67$, or fix at least $32$ lines, is semiregular on $X$, so $|E|$ divides $N$; this applies to the pointwise stabiliser of a $G$-invariant set of at least $32$ lines.
+
+\begin{lemma}\label{lem:901cycle}
+Suppose $67\nmid|M|\,|\Aut M|$ and an element $g$ of order $67$ of $L$ is a single $67$-cycle. Then we have a contradiction.
+\end{lemma}
+\begin{proof}
+Let $O$ be the $L$-orbit containing $\operatorname{supp}g$, $\Delta\subseteq O$ the smallest block of $L$ containing $\operatorname{supp}g$, $\delta=|\Delta|$, and $K$ the normal closure of $g$ in $L_\Delta$. As in the case $d=101$, $L_\Delta$ is primitive on $\Delta$, $K$ acts trivially outside $\Delta$, and $K^\Delta$ is transitive and primitive. If $\delta\ge870$, Jordan's theorem~\cite[Theorem~13.9]{Wie64} gives $K^\Delta\supseteq A_\delta$, hence an involution with $t=897$; impossible. If $\delta\le869$, an involution of $K$ fixes at least $32$ lines, which is impossible by (F1); so $|K|$ is odd and $K$ is solvable~\cite{FT63}. Then $\delta=p^a$ and $L_\Delta^\Delta\le\mathrm{AGL}(a,p)$; the fixed points of $g^\Delta$ form the empty set or an affine subspace, and as $p^a-p^b=67$ has no solution with $0\le b<a$, $\delta=67$ and $K=\langle g\rangle\trianglelefteq L_\Delta$. If $\Delta\ne O$, the product of $g$ and a conjugate supported on another block $h\Delta$ has $k=2$; so $\Delta=O$, and $\langle g\rangle\trianglelefteq L$ is a Sylow subgroup by (F2). Its preimage is $M\times Q$ ($67\nmid|\Aut M|$), and $Q$ is a normal abelian Sylow subgroup of $G$, contrary to Lemma~\ref{lem:sylow}.
+\end{proof}
+
+\emph{$|M|\in\{19,49,91,133\}$} (both groups of order $49$; $|\Aut M|\in\{18,42,2016,72,108\}$). An element of order $67$ of $L$ lies in $C/M$, so by the last part of Lemma~\ref{lem:elt} (case (b)) $r\ge67+4422k$. For $|M|=49,133$ this gives $k=1$, for $|M|=91$ ($r=8911$) $k\le2$, hence $k=1$. For $|M|=19$ ($r=42679$) it gives $k\in\{1,7\}$; if $k=7$, each $67$-cycle lies in one class (Lemma~\ref{lem:cls}), there are at most $19$ classes, and $\sum_cm_c^2\ge7\cdot67^2+12\cdot36^2=46975>d+r-1=43579$. So $k=1$, and Lemma~\ref{lem:901cycle} applies.
+
+\emph{$|M|\in\{1,7,13\}$.}
+\begin{lemma}\label{lem:901T}
+If $19\nmid|M|$, no normal subgroup $E$ of $G$ which is semiregular on $X$ contains a Sylow $19$-subgroup of $G$.
+\end{lemma}
+\begin{proof}
+$|E|$ divides $N$, so a Sylow $19$-subgroup $Y$ of $E$ has order $19$ and is a Sylow subgroup of $G$. The number of them divides $N/19=7^2\cdot13\cdot67$, and $1$ is the only divisor $\equiv1\pmod{19}$. So $Y\trianglelefteq G$, contrary to Lemma~\ref{lem:sylow}.
+\end{proof}
+\begin{lemma}[CFSG]\label{lem:901P}
+Let $H$ be a primitive permutation group of degree at most $901$ such that $67$ divides $|H|$ and all prime divisors of $|H|$ lie in $\Pi$. Then $19\nmid|H|$.
+\end{lemma}
+\begin{proof}
+We use the O'Nan--Scott theorem~\cite{LPS88}. In the affine case the degree is $p^a$ and $67\mid|\mathrm{AGL}(a,p)|$ with $p^a\le901$ forces $p^a\in\{67,269\}$; as $269\notin\Pi$, $H\le\mathrm{AGL}(1,67)$. In the diagonal case the degree is at least $|T|$ for a nonabelian simple $T$, so $T\in\{A_5,\mathrm{PSL}(2,7),A_6,\mathrm{PSL}(2,8),\mathrm{PSL}(2,11)\}$, and $67\nmid|H|$. In the product case $H\le K\wr S_m$ with $K$ of degree at most $30$ and $m\le4$, and in the twisted wreath case the degree is at least $60^6$. In the almost simple case $T\le H\le\Aut T$ and the degree is at least the minimal degree $P(T)$; $67\mid|\operatorname{Out}T|$ would force $P(T)>901$, so $67\mid|T|$. By CFSG, $T$ is alternating, sporadic or of Lie type. For $T=A_m$ ($m\ge67$) and for $T=Ly$, the only sporadic group of order divisible by $67$~\cite{ATLAS}, $37\mid|T|$. For $T$ of Lie type, the minimal degrees~\cite[Table~5.2.A]{KL90} and~\cite{Vas96,Vas97,Vas98} leave only $\mathrm{PSL}(2,67)$, $\mathrm{PSL}(2,269)$, $\mathrm{PSL}(2,401)$ and $\mathrm{PSL}(3,29)$, and $269,401\notin\Pi$. Finally $|\Aut\mathrm{PSL}(2,67)|=2^3\cdot3\cdot11\cdot17\cdot67$ and $|\Aut\mathrm{PSL}(3,29)|=2^6\cdot3\cdot5\cdot7^2\cdot13\cdot29^3\cdot67$.
+\end{proof}
+\begin{proposition}\label{prop:901}
+If $19\nmid|M|$ and $67\nmid|M|$, we have a contradiction. In particular $|M|\in\{1,7,13\}$ is impossible.
+\end{proposition}
+\begin{proof}
+Let $P$ be a Sylow $67$-subgroup of $L$, of order $67$ by (F2), and $O$ an orbit of $G$ on the lines on which $P$ acts nontrivially. Take a maximal chain of block systems $\{O\}=\Sigma_0\succ\Sigma_1\succ\dots\succ\Sigma_m$ (points) of $G^O$, and $j$ such that $P$ fixes every block of $\Sigma_j$ and moves a block of $\Sigma_{j+1}$ inside some $B\in\Sigma_j$. The group $H$ induced by $G_B$ on the blocks of $\Sigma_{j+1}$ in $B$ is primitive, of degree between $67$ and $901$, contains an element of order $67$, and is a section of $G$; so all prime divisors of $|H|$ lie in $\Pi$ by (F3), and $19\nmid|H|$ by Lemma~\ref{lem:901P}. An element of order $67$ moves at most $901$ lines, so the blocks of $\Sigma_{j+1}$ have size $s\le13$; the blocks of $\Sigma_j$ have size at least $67$, so their number is $b\le13$. Thus $|G^O|$ divides $b!\,|H|^b\,(s!)^{|O|/s}$, and $19\nmid|G^O|$. So the pointwise stabiliser $G_{(O)}$ contains a Sylow $19$-subgroup of $G$; it is normal and, by (F4) ($|O|\ge67$), semiregular, contrary to Lemma~\ref{lem:901T}.
+\end{proof}
+The other values of $|M|$ for $d=901$ were excluded by the program.
+
+\subsection*{The case $d=677$}
+Here $n=26^2$ and $N=3\cdot7\cdot19\cdot31\cdot37$ is squarefree, so $M$ is cyclic and $|M|$ is odd. If $37\mid|M|$, test (6) excludes $M$ ($\ell=2,13$ both have order $36$ modulo $37$). So let $37\nmid|M|$; this covers all $|M|$ left by the program. Put $\bar C=C/M\trianglelefteq L$ and $\Pi=\{2,3,5,7,11,13,19,31,37\}$. Lemma~\ref{lem:elt}, evaluated exactly, gives:
+(T2) an involution of $G$ has $t\le27$;
+(T3) an element of order $3$ of $G$ with a fixed point in $X$ has $t\le17$;
+(T7) an element of order $7$ with a fixed point in $X$ has $t=5$;
+(T19) elements of order $19$, $31$, $37$ have no fixed point in $X$;
+(T$\pi$) every prime divisor of $|G|$ lies in $\Pi\cup\{677\}$.
+As $|M|$ is odd, every involution of $L$ is the image of an involution of $G$ with the same permutation, so (T2) holds in $L$; and every prime divisor of $|L|$ lies in $\Pi\cup\{677\}$.
+
+(a) $G$ acts faithfully on $X$, as the projections $xx^*$ span $\R I\oplus V_{\rm off}$.
+(b) For $y\in X$, $G_y\cap M=1$ and $19,31,37\nmid|G_y|$ by (T19); so $v_p(|G|)=1$ for $p=19,31,37$.
+(c) $37\mid r\mid|L|=|\bar C|\,|G/C|$, and $|G/C|$ divides $|\Aut M|$, which is prime to $37$; so $v_{37}(|\bar C|)=1$.
+
+\begin{lemma}\label{lem:677R}
+(i) If $\Z_2^m\le L$, then $m\le9$. (ii) If $V\le G_y$, $y\in X$, is elementary abelian of exponent $3$ (resp.\ $7$), then its rank is at most $5$ (resp.\ $1$).
+\end{lemma}
+\begin{proof}
+In (ii), $V\cap M=1$, so $V$ acts faithfully on the lines. The orbits of $V$ on the lines have length $q^i$; if $i$ is less than the rank $m$, the stabiliser of a point of the orbit is nontrivial and fixes the orbit pointwise, so the orbit has at most $T$ points, with $T=27,17,5$ by (T2), (T3), (T7). (i) If $m\ge10$, all orbits have at most $16$ points, so there are at least $43$ orbits, whereas Burnside's lemma gives at most $27+650/2^m<28$. (ii) For $q=3$ and $m\ge6$ there are at least $76$ orbits against fewer than $18$. For $q=7$ the orbits are fixed points and regular orbits, every $v\ne1$ has $t=5$, so $7^m\mid672$ and $m\le1$.
+\end{proof}
+
+\begin{lemma}\label{lem:677F}
+$F(\bar C)=O_3(\bar C)\times O_7(\bar C)$, with $O_3(\bar C)$ and $O_7(\bar C)$ elementary abelian of orders at most $3^6$ and $7^2$. In particular $37\nmid|\Aut F(\bar C)|$.
+\end{lemma}
+\begin{proof}
+The preimage of $O_p(\bar C)$ in $C$ is nilpotent ($M$ is central), so it is $M_{p'}\times P$ with $P\supseteq M_p$ characteristic, and $P\trianglelefteq G$. The $P$-orbits on $X$ have the same length, dividing $|P|$ and $N$. If $p\nmid N$, $P=1$ by (a). If $p\in\{19,31,37\}$, $P_y=1$ by (b), so $|P|\le p$; if $P\not\subseteq M$, $P$ is a normal Sylow subgroup of $G$, contrary to Lemma~\ref{lem:sylow}; so $O_p(\bar C)=1$. If $p\in\{3,7\}$ and $P\ne1$, the $P_y$ have index $p$, so $\Phi(P)\le\bigcap_yP_y=1$ by (a), $P$ is elementary abelian, and Lemma~\ref{lem:677R}(ii) bounds the rank of $P_y$. Finally $\operatorname{ord}_{37}3=18$ and $\operatorname{ord}_{37}7=9$, so $37\nmid|\mathrm{GL}(6,3)|\,|\mathrm{GL}(2,7)|$.
+\end{proof}
+
+\begin{lemma}[CFSG]\label{lem:677S}
+Let $S$ be a nonabelian simple group with all prime divisors of $|S|$ in $\Pi$, $v_{31}(|S|)\le1$, $v_{37}(|S|)\le1$, $37\mid|\Aut S|$, and a proper subgroup of index at most $677$. Then $S\cong\mathrm{PSL}(2,37)$.
+\end{lemma}
+\begin{proof}
+By CFSG, $S$ is alternating, sporadic or of Lie type. An alternating group $A_m$ with $17\nmid|A_m|$ has $m\le16$, so $37\nmid|\Aut A_m|$. The sporadic groups of order divisible by $37$ are $J_4$ and $Ly$, of orders divisible by $43$ and $67$~\cite{ATLAS}, and $|\operatorname{Out}|\le2$ for all sporadic groups. Let $S$ be of Lie type over $\mathbb F_{p^f}$, $p\in\Pi$. Its order is divisible by $p^{e}-1$ for an $e\ge f$ (from the largest cyclotomic factor), and by Zsigmondy's theorem~\cite{Zsi92} $p^e-1$ has a prime divisor $\equiv1\pmod e$ for $e\ge37$, which lies outside $\Pi$ and is not cancelled by the diagonal factor. So $e\le36$; then $f\le36$, $37\nmid f$, the diagonal and graph automorphisms have order prime to $37$, so $37\nmid|\operatorname{Out}S|$ and $37\mid|S|$. An exact computation of $|S|$ for all families with $e\le36$ leaves $\mathrm{PSL}(2,37)$, $\mathrm{PSL}(2,11^3)$, $\mathrm{PSU}(3,11)$, $\mathrm{PSU}(3,27)$, $G_2(11)$, ${}^2G_2(27)$, and $\mathrm{PSU}(4,31)$, $\mathrm{PSp}(4,31)$, $\mathrm{PSL}(2,31^2)$, which have $v_{31}\ge2$. The minimal indices of proper subgroups of the five groups other than $\mathrm{PSL}(2,37)$ are $1332,1332,19684,177156,19684$~\cite[Table~5.2.A]{KL90}, \cite{Kle88}.
+\end{proof}
+
+\begin{lemma}[CFSG]\label{lem:677P}
+No component of $\bar C$ has order divisible by $677$.
+\end{lemma}
+\begin{proof}
+Such a component $K\le L\le S_{677}$ contains a $677$-cycle, so it is transitive of prime degree; it is perfect, so it is not contained in $\mathrm{AGL}(1,677)$, and by Burnside's theorem it is $2$-transitive with a nonabelian simple socle $T$~\cite[Theorem~4.1B]{DM96}. By Guralnick's theorem~\cite[Theorem~1]{Gur83}, $T=A_{677}$ or $T=\mathrm{PSL}(m,q)$ with $(q^m-1)/(q-1)=677$ ($\mathrm{PSL}(2,11)$, $M_{11}$, $M_{23}$ have degree $11,11,23$); the latter has no solution. So $K\supseteq A_{677}$, and a double transposition, with $t=673$, contradicts (T2).
+\end{proof}
+
+\begin{proposition}\label{prop:677}
+For $d=677$ there is no endpoint ETF with a transitive symmetry group.
+\end{proposition}
+\begin{proof}
+Let $37\nmid|M|$ and $g\in\bar C$ of order $37$, by (c). By Lemma~\ref{lem:677F}, $g$ centralises $F(\bar C)$. Since $C_{\bar C}(F^*(\bar C))\le F^*(\bar C)$~\cite[(31.13)]{Asc00} and $37\nmid|F(\bar C)|$, $g$ acts nontrivially on $E(\bar C)$. If $g$ moved a component, $37$ pairwise commuting components would appear, each of even order~\cite{FT63}, and $Z(E(\bar C))\le F(\bar C)$ has odd order; this gives $\Z_2^{37}\le L$, contrary to Lemma~\ref{lem:677R}(i). So $g$ induces an automorphism of order $37$ of a component $K$, and of $S=K/Z(K)$ (as $K$ is perfect, $\Aut K$ embeds in $\Aut S$). By (T$\pi$), Lemma~\ref{lem:677P} and (b), $S$ satisfies the arithmetic hypotheses of Lemma~\ref{lem:677S}. $K$ acts nontrivially on some orbit $K/H_0$ of lines, and $H_0Z(K)\ne K$ since $K$ is perfect; so $S$ has a proper subgroup of index at most $677$. Hence $S\cong\mathrm{PSL}(2,37)$, and $K\cong\mathrm{PSL}(2,37)$, as the Schur multiplier is $\Z_2$ and $|Z(K)|$ is odd.
+A subgroup $H_0<K$ of index at most $677$ has order at least $38$; by Sylow's theorem it lies in a Borel subgroup $\Z_{37}\rtimes\Z_{18}$ (if $37\mid|H_0|$), or it is $N_K(\Z_{19})\cong D_{38}$ (if $19\mid|H_0|$, as then the number of its Sylow $19$-subgroups divides $36$). So the orbits of $K$ on the lines have lengths $1,38,76,114,228,342,666$, and on them an involution $s\in K$ fixes $1,2,0,6,0,18,18$ points and an element $x\in K$ of order $19$ fixes $1,0,0,0,0,0,1$ points. Let $f$ be the number of lines fixed by $K$. If there is an orbit of length $666$, then $f=11$ and $t(s)\ge29$. Otherwise $t(x)=f\equiv677\pmod{19}$, and $f\equiv677\pmod2$ since all other lengths are even; so $f\equiv31\pmod{38}$ and $t(s)\ge31$. Both contradict (T2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1000}]
+The program, Proposition~\ref{prop:onecycle}, the arguments for $d=437$, for $d\in\{521,563,566,656,719,767\}$, Lemma~\ref{lem:901cycle} with Proposition~\ref{prop:901}, and Proposition~\ref{prop:677} exclude every $|M|<N$ for every $d\le1000$ with $d-1$ not a prime power ($d=101$ is done in the proof of Theorem~\ref{thm:300}). If $|M|=N$, Theorem~\ref{thm:main} gives an abelian planar difference set of order $d-1<2\,000\,000$, so $d-1$ is a prime power by Gordon's theorem~\cite{Gor94}.
+\end{proof}
+
+\begin{remark}\label{rem:cfsg}
+CFSG is used only through the classification of the finite $2$-transitive groups and Guralnick's theorem (Proposition~\ref{prop:onecycle}, $d=325,785$; Lemma~\ref{lem:677P}), and through the list of simple groups with their orders, automorphism groups and minimal degrees (Lemma~\ref{lem:901P}, $d=901$, $|M|\in\{1,7,13\}$; Lemma~\ref{lem:677S}). All other arguments use only the theorems of Feit--Thompson, Jordan, Burnside, It\^o and Bender. The computations are \texttt{code/transitive-exclusion-1000.py} and \texttt{code/transitive-codes.py}; the program does not verify Gordon's theorem. As for Theorem~\ref{thm:300}, nothing is said about ETFs without a transitive symmetry group.
+\end{remark}
+
+\begin{thebibliography}{99}
 \bibitem{DF07} C.~Ding, T.~Feng, \emph{A generic construction of complex codebooks meeting the Welch bound}, IEEE Trans.\ Inform.\ Theory 53 (2007) 4245--4250.
 \bibitem{Gor94} D.~M.~Gordon, \emph{The prime power conjecture is true for $n<2{,}000{,}000$}, Electron.\ J.\ Combin.\ 1 (1994), R6.
 \bibitem{Kob26b} Y.~Kobayashi, \emph{Quaternionic tight simplices from Fano planes, and their symmetries of order two}, 2026, \texttt{https://github.com/yudaikobayashi/quaternionic-simplices-fano-planes}.
@@ -219,5 +453,20 @@ The program does not verify Gordon's theorem. Theorem~\ref{thm:300} says nothing
 \bibitem{Ito51} N.~It\^o, \emph{On the degrees of irreducible representations of a finite group}, Nagoya Math.\ J.\ 3 (1951), 5--6.
 \bibitem{Wie64} H.~Wielandt, \emph{Finite permutation groups}, Academic Press, 1964.
 \bibitem{XZG05} P.~Xia, S.~Zhou, G.~B.~Giannakis, \emph{Achieving the Welch bound with difference sets}, IEEE Trans.\ Inform.\ Theory 51 (2005) 1900--1907; correction 52 (2006) 3359.
+\bibitem{Asc00} M.~Aschbacher, \emph{Finite group theory}, 2nd ed., Cambridge University Press, 2000.
+\bibitem{ATLAS} J.~H.~Conway, R.~T.~Curtis, S.~P.~Norton, R.~A.~Parker, R.~A.~Wilson, \emph{ATLAS of finite groups}, Clarendon Press, Oxford, 1985.
+\bibitem{Bur11} W.~Burnside, \emph{Theory of groups of finite order}, 2nd ed., Cambridge University Press, 1911.
+\bibitem{Cam81} P.~J.~Cameron, \emph{Finite permutation groups and finite simple groups}, Bull.\ London Math.\ Soc.\ 13 (1981), 1--22.
+\bibitem{DM96} J.~D.~Dixon, B.~Mortimer, \emph{Permutation groups}, Graduate Texts in Mathematics 163, Springer, 1996.
+\bibitem{Gur83} R.~M.~Guralnick, \emph{Subgroups of prime power index in a simple group}, J.\ Algebra 81 (1983), 304--311.
+\bibitem{Jor71} C.~Jordan, \emph{Th\'eor\`emes sur les groupes primitifs}, J.\ Math.\ Pures Appl.\ (2) 16 (1871), 383--408.
+\bibitem{Jor73} C.~Jordan, \emph{Sur la limite de transitivit\'e des groupes non altern\'es}, Bull.\ Soc.\ Math.\ France 1 (1873), 40--71.
+\bibitem{Kle88} P.~B.~Kleidman, \emph{The maximal subgroups of the Chevalley groups $G_2(q)$ with $q$ odd, the Ree groups ${}^2G_2(q)$, and their automorphism groups}, J.\ Algebra 117 (1988), 30--71.
+\bibitem{KL90} P.~Kleidman, M.~Liebeck, \emph{The subgroup structure of the finite classical groups}, London Math.\ Soc.\ Lecture Note Ser.\ 129, Cambridge University Press, 1990.
+\bibitem{LPS88} M.~W.~Liebeck, C.~E.~Praeger, J.~Saxl, \emph{On the O'Nan--Scott theorem for finite primitive permutation groups}, J.\ Austral.\ Math.\ Soc.\ Ser.\ A 44 (1988), 389--396.
+\bibitem{Vas96} A.~V.~Vasil'ev, \emph{Minimal permutation representations of finite simple exceptional groups of types $G_2$ and $F_4$}, Algebra and Logic 35 (1996), 371--383.
+\bibitem{Vas97} A.~V.~Vasil'ev, \emph{Minimal permutation representations of finite simple exceptional groups of types $E_6$, $E_7$ and $E_8$}, Algebra and Logic 36 (1997), 302--310.
+\bibitem{Vas98} A.~V.~Vasil'ev, \emph{Minimal permutation representations of finite simple exceptional twisted groups}, Algebra and Logic 37 (1998), 9--20.
+\bibitem{Zsi92} K.~Zsigmondy, \emph{Zur Theorie der Potenzreste}, Monatsh.\ Math.\ Phys.\ 3 (1892), 265--284.
 \end{thebibliography}
 \end{document}

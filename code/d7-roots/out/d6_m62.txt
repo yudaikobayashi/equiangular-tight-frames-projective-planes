@@ -1,0 +1,3 @@
+d=6 m=62 N=31 |S|=7200 classes=10 orbits=1 (float candidates 60, rejected exactly 0)
+orbit 0 rep=(0,2,6,16,24,36) |V|=49 maxdeg=32 core=29 solutions=1 groups=1
+RESULT d=6 m=62 |S|=7200 orbits=1 maxdeg=32 solutions=1 groups=1 nongroup=0 time=1.2s

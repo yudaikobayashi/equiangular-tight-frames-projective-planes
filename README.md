@@ -20,14 +20,17 @@ What is proved here:
   up to equivalence it is an isolated point in the space of all such ETFs.
 - **Transitive ETFs** (`paper/transitive.pdf`, Theorem 2). Conjecture A holds if the symmetry group is transitive on the vectors
   and every prime divisor of N is larger than d.
-- **Transitive ETFs for d ≤ 300** (`paper/transitive.pdf`, Theorem 9). If such an ETF with a transitive symmetry group exists in C^d,
-  d ≤ 300, then d−1 is a prime power. The proof uses a computer and Gordon's theorem on abelian planar difference sets.
+- **Transitive ETFs for d ≤ 1000** (`paper/transitive.pdf`, Theorems 9 and 18). If such an ETF with a transitive symmetry group exists
+  in C^d, d ≤ 1000, then d−1 is a prime power. The proof uses a computer and Gordon's theorem on abelian planar difference sets;
+  for d = 325, 677, 785, 901 it also uses the classification of finite simple groups.
 - **Entries of prime order** (`paper/roots-of-unity.pdf`). If N = p is prime and all entries are p-th roots of unity, Conjecture B holds.
   Conjecture A holds for all d ≤ 41, using Huang and Schmidt's uniqueness of cyclic planes of order < 41 (and by hand for d = 3, 4, 6, 9).
   The proof uses Hall's multiplier theorem and Rédei's theorem on directions. In general, a counterexample to A of this kind would give
   a non-Desarguesian cyclic projective plane of order d−1 and a non-Desarguesian projective plane of prime order p.
 - **Self-conjugate primes** (`paper/roots-of-unity.pdf`). If the Gram matrix lies in Z[ζ_m] and a prime divisor ℓ ∤ m of d−1 has a power
   ≡ −1 mod m, there is no such ETF. For example, none of the 343 vectors in C^19 has entries that are roots of unity of 7-power order.
+- **Roots of unity in C^7** (`paper/roots-of-unity.pdf`, Section 4). No ETF of 43 vectors in C^7 has entries that are m-th roots of unity
+  (up to phases) when the 19-smooth part of m is at most 240 or divides 360 (computer-assisted, two independent programs).
 - **Small cases** (`paper/transitive.pdf`). No such ETF in C^7 has a unitary symmetry of order 43, and none in C^11 (111 vectors)
   has one of order 37. The symmetry group of 43 such vectors in C^7 has order dividing 42.
 
@@ -46,6 +49,8 @@ The literature search did not include MathSciNet or zbMATH.
 - `code/rigidity-check.py` — numerical check of the rigidity theorem for small d (NumPy, SymPy).
 - `code/transitive-survey.py` — which d are settled for transitive ETFs (Python 3).
 - `code/transitive-exclusion.py` — the case check for transitive ETFs with d ≤ 300 (Python 3, NumPy, SymPy).
+- `code/transitive-exclusion-1000.py`, `code/transitive-codes.py` — the further tests for 300 < d ≤ 1000 (Theorem 18).
+- `code/d7-roots/` — the searches for roots of unity in C^7 (C++, Python).
 - `code/prime-roots-check.cpp` — the check for d = 9, 18, 28 (C++).
 - `code/*.out` — their outputs.
 
