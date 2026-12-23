@@ -23,7 +23,7 @@ What is proved here:
 - **Transitive ETFs for d ≤ 300** (`paper/transitive.pdf`, Theorem 9). If such an ETF with a transitive symmetry group exists in C^d,
   d ≤ 300, then d−1 is a prime power. The proof uses a computer and Gordon's theorem on abelian planar difference sets.
 - **Entries of prime order** (`paper/roots-of-unity.pdf`). If N = p is prime and all entries are p-th roots of unity, Conjecture B holds.
-  Conjecture A holds for d = 3, 4, 6, and with a computer for d = 9, 18, 28. In general, a counterexample to A of this kind would give
+  Conjecture A holds for d = 3, 4, 6, 9, and with a computer for d = 18, 28. The proof uses Hall's multiplier theorem. In general, a counterexample to A of this kind would give
   a non-Desarguesian projective plane of prime order p.
 - **Small cases** (`paper/transitive.pdf`). No such ETF in C^7 has a unitary symmetry of order 43, and none in C^11 (111 vectors)
   has one of order 37. The symmetry group of 43 such vectors in C^7 has order dividing 42.
