@@ -122,10 +122,13 @@ def multgroup(d,r,ex):
                     while x not in P: P.add(x); x=x*p%ex
                     I=P if I is None else I&P
                 H|=I
-    while True:
-        K={a*b%ex for a in H for b in H} if len(H)<2000 else H
-        if K==H: break
-        H=K
+    gens=list(H); S={1}; fr=[1]
+    while fr:
+        x=fr.pop()
+        for g in gens:
+            y=x*g%ex
+            if y not in S: S.add(y); fr.append(y)
+    H=S
     return H
 # exhaustive search for multiplier-invariant multisets D with |psi(D)|^2=d-1
 def mult_test(d,m,tp,limit=10**7):

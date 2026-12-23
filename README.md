@@ -41,6 +41,8 @@ The literature search did not include MathSciNet or zbMATH.
 - `paper/conjecture.tex`, `.pdf` — the conjectures, the evidence, and the rigidity theorem.
 - `paper/transitive.tex`, `.pdf` — ETFs with a transitive symmetry group.
 - `paper/roots-of-unity.tex`, `.pdf` — ETFs whose entries are roots of unity of prime order.
+- `lean/` — Lean 4 (Mathlib) proof of the multiplier theorem (Theorem 4 of `paper/roots-of-unity.pdf`), with Hall's multiplier theorem
+  as a hypothesis: `lake exe cache get`, then `lake build`; `AxiomCheck.lean` prints the axioms used.
 - `code/rigidity-check.py` — numerical check of the rigidity theorem for small d (NumPy, SymPy).
 - `code/transitive-survey.py` — which d are settled for transitive ETFs (Python 3).
 - `code/transitive-exclusion.py` — the case check for transitive ETFs with d ≤ 300 (Python 3, NumPy, SymPy).

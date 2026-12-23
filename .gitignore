@@ -10,3 +10,4 @@ paper/*.synctex.gz
 paper/*.toc
 .mypy_cache/
 
+lean/.lake/
