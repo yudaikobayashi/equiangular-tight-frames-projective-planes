@@ -1,4 +1,4 @@
-// See paper/roots-of-unity.tex, Theorem 6.
+// See paper/roots-of-unity.tex, Theorem 8.
 // Unital endpoint ETF of degree p (N = p = d^2-d+1 prime): X in F_p^d/diag, |X| = p, all differences are ordered planar
 // difference sets (PDS).  X is linear (Singer type) iff X = F_p x.
 // (A) all PDS in Z_p fixed by the multiplier l (multiplier theorem: every translation class contains exactly one).

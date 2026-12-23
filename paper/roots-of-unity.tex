@@ -85,11 +85,29 @@ For $d=9$, $2$ has order $9$ modulo $73$, so $r\le1$ by Theorem~\ref{t:mult}. Fo
 \end{proof}
 Step~1 alone does not suffice: Remark~\ref{r:tri} below shows that there are triangles which do not extend; Step~2 uses all $p$ points.
 
-\begin{theorem}[computer-assisted]\label{t:comp}
-The conclusion of Corollary~\ref{c:small} holds for $N=p=307,757$, i.e.\ $d=18,28$, and the computation confirms it for $d=9$.
+\begin{theorem}\label{t:class}
+Let $N=p$, and suppose that the planar difference sets of order $n$ in $\Z_p$ with sum $0$ are the sets $tE_0$, $t\in\F_p^*$, for one of them $E_0$. Then $r=1$.
 \end{theorem}
 \begin{proof}
-Let $0\in X$ and $0\ne x\in X$. By the multiplier theorem every planar difference set of order $n$ in $\Z_p$ has a unique translate fixed by multiplication with a given prime divisor of $n$. We list all these sets. Galois automorphisms multiply $X$ by elements of $\F_p^*$; so we may take for $\{x_a\}$ one of the sets in the list, up to $\F_p^*$, in a fixed order (in all cases there is one class). If $y\in X$, $y\ne0,x$, then $\{y_a\}$ and $\{x_a-y_a\}$ are translates of sets in the list. The program \texttt{code/prime-roots-check.cpp} finds all such $y$, which we call partners, and for each partner $y\notin\F_px$ it counts the partners $z\ne y$ for which $\{z_a-y_a\}$ is a planar difference set. If $r>1$, some $y\in X$ is outside $\F_px$, and there are at least $p-3$ such $z$. The result is
+We use the notation of the proof of Theorem~\ref{t:mult}. For every difference $u$ of two elements of $X$, the values $\rho_c(u)$, $c=1,\dots,d$, are the elements of a planar difference set with sum $0$, hence of $tE_0$ for some $t$.
+First, if $\rho_a\ne0$ then $\rho_a(u)\ne0$ for every difference $u$. This is clear if $0\notin E_0$. If $0\in E_0$, let $\rho_c(u)=0$; then $\rho_{\sigma_\ell(c)}(u)=\ell\rho_c(u)=0$, so $\sigma_\ell(c)=c$ and $\ell\rho_c=\rho_c$ for all $\ell\in\mathcal M$, which gives $\rho_c=0$ and $c\ne a$.
+
+Suppose $r\ge2$ and choose $a,b$ with $\rho_a,\rho_b$ linearly independent. Then $\rho_a$ is injective on $X$, so $x\mapsto(\rho_a(x),\rho_b(x))$ maps $X$ onto a set $P$ of $p$ points of $\F_p^2$ with different first coordinates, containing $(0,0)$. For a difference $u$ write $\rho_a(u)=te$, $\rho_b(u)=te'$ with $e,e'\in E_0\setminus\{0\}$. Then $e'\notin\mathcal Me$: if $e'=me$, then $m\rho_a=\rho_c$ for some $c$ and $\rho_c(u)=\rho_b(u)$, so $c=b$ and $\rho_b=m\rho_a$. So the slope $\rho_b(u)/\rho_a(u)$ lies in the set of quotients $e'/e$ of elements of $E_0\setminus\{0\}$ in different $\mathcal M$-orbits. If $E_0\setminus\{0\}$ consists of $k$ orbits, then $k\mu\le d$ and this set has at most $\mu k(k-1)\le d(d-3)/3<(p+3)/2$ elements. By the theorem of R\'edei and Megyesi, $P$ is a line; as it contains $(0,0)$, $\rho_b=\lambda\rho_a$ on $X$, hence on $U$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{c:cyclic}
+Let $N=p$. If an endpoint ETF whose entries are, up to phases, $p$-th roots of unity does not come from a difference set, then there is a non-Desarguesian cyclic projective plane of order $d-1$ (and, by Remark~\ref{r:hkm}, a non-Desarguesian projective plane of order $p$).
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{t:class} there are planar difference sets $E,E'$ of order $n$ in $\Z_p$ such that $E'$ is not a translate of $tE$ for any $t\in\F_p^*$. Suppose that both developments are Desarguesian, i.e.\ isomorphic to $PG(2,n)$, $n=q^e$ with $q$ prime. Then $\Z_p$ acts on $PG(2,n)$ as a group of collineations of order $p$ in two ways. As $p=n^2+n+1$ divides $n^3-1=(n-1)p$ exactly once and does not divide $e\,n^3(n^2-1)$, the Sylow $p$-subgroups of $P\Gamma L(3,n)$ have order $p$ and are conjugate. So there is an isomorphism $\psi$ from the development of $E$ to that of $E'$ with $\psi(g+x)=\alpha(g)+\psi(x)$ for an automorphism $\alpha$ of $\Z_p$, i.e.\ $\psi(x)=tx+h$. It maps the line $E$ to a line $E'+h'$, so $tE+h=E'+h'$, a contradiction.
+\end{proof}
+It is a well-known conjecture that every finite cyclic projective plane is Desarguesian.
+
+\begin{theorem}[computer-assisted]\label{t:comp}
+The conclusion of Corollary~\ref{c:small} holds for $N=p=307,757$, i.e.\ $d=18,28$, and the computation confirms it for $d=9$. The planar difference sets of order $n$ in $\Z_p$ with sum $0$ form one class $\{tE_0\}$ for $p=7,13,31,73,307,757$, so Theorem~\ref{t:class} gives a second proof.
+\end{theorem}
+\begin{proof}
+Let $0\in X$ and $0\ne x\in X$. By the multiplier theorem every planar difference set of order $n$ in $\Z_p$ has a unique translate fixed by multiplication with a given prime divisor of $n$. We list all these sets (the program prints the number of classes under $\F_p^*$; it is $1$ in all cases). Galois automorphisms multiply $X$ by elements of $\F_p^*$; so we may take for $\{x_a\}$ one of the sets in the list, up to $\F_p^*$, in a fixed order (in all cases there is one class). If $y\in X$, $y\ne0,x$, then $\{y_a\}$ and $\{x_a-y_a\}$ are translates of sets in the list. The program \texttt{code/prime-roots-check.cpp} finds all such $y$, which we call partners, and for each partner $y\notin\F_px$ it counts the partners $z\ne y$ for which $\{z_a-y_a\}$ is a planar difference set. If $r>1$, some $y\in X$ is outside $\F_px$, and there are at least $p-3$ such $z$. The result is
 \begin{center}
 \begin{tabular}{r|rrrrrr}
 $p$ & $7$ & $13$ & $31$ & $73$ & $307$ & $757$\\ \hline
@@ -106,11 +124,11 @@ So $r=1$.
 The partners in the table show that three vectors can satisfy all conditions without being in a harmonic ETF. So an argument with three vectors is not sufficient for Conjecture~A.
 \end{remark}
 
-\begin{remark}
-Let $N=p$ and $r>1$. The matrix $(\lambda(x))$, $\lambda\in Y$, $x\in X$, is then a Butson Hadamard matrix of type $(p,p)$ which is not equivalent to the Fourier matrix, and by Hirasaka, Kim and Mizoguchi~\cite[Proposition~3.4]{HKM15} there is a non-Desarguesian projective plane of order $p$ (with an elation of order $p$). No such plane is known. So in this case an ETF which is not harmonic would give two planes: one of order $d-1$, and a non-Desarguesian one of prime order $d^2-d+1$.
+\begin{remark}\label{r:hkm}
+Let $N=p$ and $r>1$. The matrix $(\lambda(x))$, $\lambda\in Y$, $x\in X$, is then a Butson Hadamard matrix of type $(p,p)$ which is not equivalent to the Fourier matrix, and by Hirasaka, Kim and Mizoguchi~\cite[Proposition~3.4]{HKM15} there is a non-Desarguesian projective plane of order $p$ (with an elation of order $p$). No such plane is known. So in this case an ETF which is not harmonic would give two non-Desarguesian planes: a cyclic one of order $d-1$ (Corollary~\ref{c:cyclic}) and one of prime order $d^2-d+1$.
 \end{remark}
 
-We found no earlier statement of Theorems~\ref{t:main},~\ref{t:mult} and~\ref{t:comp}, after a search that did not include MathSciNet or zbMATH.
+We found no earlier statement of Theorems~\ref{t:main},~\ref{t:mult},~\ref{t:class} and~\ref{t:comp}, after a search that did not include MathSciNet or zbMATH.
 
 \begin{thebibliography}{9}
 \bibitem{Hall47} M.~Hall, \emph{Cyclic projective planes}, Duke Math.\ J.\ 14 (1947), 1079--1090.
