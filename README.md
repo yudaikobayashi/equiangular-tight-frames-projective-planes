@@ -26,6 +26,8 @@ What is proved here:
   Conjecture A holds for all d ≤ 41, using Huang and Schmidt's uniqueness of cyclic planes of order < 41 (and by hand for d = 3, 4, 6, 9).
   The proof uses Hall's multiplier theorem and Rédei's theorem on directions. In general, a counterexample to A of this kind would give
   a non-Desarguesian cyclic projective plane of order d−1 and a non-Desarguesian projective plane of prime order p.
+- **Self-conjugate primes** (`paper/roots-of-unity.pdf`). If the Gram matrix lies in Z[ζ_m] and a prime divisor ℓ ∤ m of d−1 has a power
+  ≡ −1 mod m, there is no such ETF. For example, none of the 343 vectors in C^19 has entries that are roots of unity of 7-power order.
 - **Small cases** (`paper/transitive.pdf`). No such ETF in C^7 has a unitary symmetry of order 43, and none in C^11 (111 vectors)
   has one of order 37. The symmetry group of 43 such vectors in C^7 has order dividing 42.
 
