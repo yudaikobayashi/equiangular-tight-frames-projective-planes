@@ -10,6 +10,10 @@ come from abelian planar difference sets, hence from projective planes of order 
 - **Conjecture B.** If d²−d+1 equiangular vectors exist in C^d, then a projective plane of order d−1 exists.
   The first open case is 43 vectors in C^7.
 
+The same question therefore appears in three subjects: minimal toric designs in quantum information (is the design a group?),
+largest equiangular frames below size d² in frame theory, and projective planes in finite geometry. The flatness theorem joins
+the first two; the conjecture is the step to the third.
+
 What is proved here:
 
 - **Rigidity** (`paper/conjecture.pdf`, Theorem 1). An ETF from an abelian planar difference set is infinitesimally rigid;
