@@ -1,0 +1,15 @@
+(73,7) A brute == formula for all 4 types
+(84,19) A brute == formula for all 8 types
+(73,7): N-1 = 5256  b = 11242/3
+(24,7) n=23 primes of n with -1 in <l> mod p: []
+(33,7) n=32 primes of n with -1 in <l> mod p: []
+(57,31) n=56 primes of n with -1 in <l> mod p: []
+(73,7) n=72 primes of n with -1 in <l> mod p: [3]
+(84,19) n=83 primes of n with -1 in <l> mod p: []
+(12,19) n=11 primes of n with -1 in <l> mod p: []
+(37,43) n=36 primes of n with -1 in <l> mod p: [2, 3]
+(45,283) n=44 primes of n with -1 in <l> mod p: [2]
+(93,199) n=92 primes of n with -1 in <l> mod p: []
+(49,181) n=48 primes of n with -1 in <l> mod p: [2]
+(12,19) local classes (zero?, same, alpha, beta): [(0, 0, 4, 4), (0, 0, 6, 10), (0, 1, 6, 4), (1, 2, 2, 2)]
+   rank 4 of 4 unknowns; solution: {(0, 0, 4, 4): Fraction(99, 2), (0, 0, 6, 10): Fraction(99, 4), (0, 1, 6, 4): Fraction(99, 2), (1, 2, 2, 2): Fraction(33, 4)}

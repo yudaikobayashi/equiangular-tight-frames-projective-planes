@@ -5,6 +5,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\C}{\mathbb{C}}
@@ -158,6 +159,121 @@ By Ljunggren's theorem on the equation $x^2+x+1=y^q$ (see~\cite{BM02,BL15}), $d=
 The result is an analogue of the theorem of Gluck~\cite{Gl90}, Hiramine~\cite{Hi89} and R\'onyai and Sz\H{o}nyi~\cite{RS89} that planar functions on $\F_p$ are quadratic, and of the uniqueness of $BH(p,p)$ for $p\le17$~\cite{HKM15}. Iosue, Mooney, Ehrenberg and Gorshkov~\cite{IMEG24} relate minimal designs with a cyclic group structure to Sidon sets; here no group structure is assumed.
 We found no earlier statement of Theorems~\ref{t:main},~\ref{t:mult},~\ref{t:class},~\ref{t:comp} and~\ref{t:sc}, after a search that did not include MathSciNet or zbMATH.
 
+\section{Composite $N$}\label{s:composite}
+The programs for this section are in \texttt{code/composite-n/}.
+
+
+Let $p>3$ be prime and suppose, as in Section~2, that after multiplying vectors and coordinates by phases all entries are $p$-th roots of unity, $X\subset\F_p^d/\F_p\mathbf 1$, $0\in X$. By Theorem~\ref{t:main}(i), $p\mid N$; in this section $N=pm$ with $m>1$. By Ljunggren's theorem $N$ is a proper prime power only for $d=19$, which is Corollary~\ref{c:19}; so we may assume that $N$ is not a power of $p$. Then $N\le p^{r-1}$ by Theorem~\ref{t:main}(iii).
+
+As $p\mid N=d(d-1)+1$, $p\nmid d$. For $u\in\F_p^d/\F_p\mathbf 1$ let $\bar u_a=u_a-\frac1d\sum_bu_b$ as in the proof of Theorem~\ref{t:mult}; we write $\rho_a(u)=\bar u_a$, a linear form with $\sum_a\rho_a=0$. For a difference $u\ne0$ of two elements of $X$ let $E_u\in\Z[\Z_p]$ be the multiset $\{\rho_a(u)\}$. By~\eqref{eq:n} and Galois automorphisms $|\hat E_u(\chi)|^2=n$ for every nontrivial character $\chi$, i.e.
+\begin{equation}\label{eq:dl}
+E_uE_u^{(-1)}=n+m\,\Z_p .
+\end{equation}
+In particular the number of ordered pairs $a\ne c$ with $\rho_a(u)=\rho_c(u)$ is $m-1$.
+
+\begin{lemma}\label{l:unif}
+Let $Z$ be the $N\times N$ matrix with rows indexed by $X$ and columns by $\Lambda'=\{0\}\cup\{(a,b):a\ne b\}$, $Z_{x,0}=1$, $Z_{x,(a,b)}=\zeta^{\rho_a(x)-\rho_b(x)}$. Then $Z$ is a Butson Hadamard matrix. Consequently, for two different columns $\lambda\ne\lambda'$ the linear form $\mu=\lambda-\lambda'$ takes every value of $\F_p$ exactly $m$ times on $X$, and for every $x\in X$ and $s\in\F_p$
+\[\#\{x'\in X\setminus\{x\}:\mu(x'-x)=s\}=m-[s=0].\]
+This applies to $\mu=\rho_a-\rho_c$, $2\rho_a-\rho_b-\rho_c$ and $\rho_a+\rho_e-\rho_b-\rho_c$ for distinct indices.
+\end{lemma}
+\begin{proof}
+Rows are orthogonal by~\eqref{eq:n}. So $Z^*Z=NI$, and $\sum_x\zeta^{t\mu(x)}=0$ for $t\in\F_p^*$ (apply Galois automorphisms). This means that $\mu$ is uniform on $X$. Finally $2\rho_a-\rho_b-\rho_c=(\rho_a-\rho_b)-(\rho_c-\rho_a)$ and $\rho_a+\rho_e-\rho_b-\rho_c=(\rho_a-\rho_b)-(\rho_c-\rho_e)$.
+\end{proof}
+The rows of $Z$ are also orthogonal as elements of $\Z[\zeta]^N$, so $|\det Z|^2=N^N$. By de Launey's argument~\cite{dL84} (see also~\cite{EFO15}): if a prime $\ell\ne p$ divides $N$ to an odd power, then $\ell$ has odd order modulo $p$. This is a condition on $N$; Proposition~\ref{p:two} is a condition on $n$.
+
+\begin{lemma}[multipliers]\label{l:mult}
+Let $T=\bigcap_{q}\langle q\rangle\le\F_p^*$, the intersection over the prime divisors $q$ of $n$. Then $tE_u=E_u$ for all $t\in T$ and all differences $u$. Hence
+\[E_u=k_0[0]+\sum_ik_iO_i ,\]
+where the $O_i$ are the orbits of $T$ on $\F_p^*$, of size $w=|T|$, and $d=k_0+w\sum k_i$, $m-1=k_0(k_0-1)+w\sum k_i(k_i-1)$.
+\end{lemma}
+\begin{proof}
+Let $\alpha=\hat E_u(\chi)\in\Z[\zeta]$ for a nontrivial $\chi$, so $\alpha\bar\alpha=n$. The decomposition group of a prime $q\mid n$ in $\mathrm{Gal}(\mathbb Q(\zeta)/\mathbb Q)\cong\F_p^*$ is $\langle q\rangle$; so for $t\in T$ the automorphism $\sigma_t$ fixes every prime ideal dividing $(\alpha)$, and $\sigma_t(\alpha)/\alpha$ is a unit of absolute value $1$ in every embedding, i.e.\ $\pm\zeta^j$. Applying all $\sigma_s$ we get $E_u^{(t)}=\pm g^jE_u+c\,\Z_p$ in $\Z[\Z_p]$. Comparing the sums of coefficients, the sign $-$ would give $2d=cp$, impossible; so $c=0$ and $tE_u=E_u+j$. As both sides have sum $0$, $dj=0$ and $j=0$. The last equations are the coefficient of $[0]$ in~\eqref{eq:dl} and $|E_u|=d$.
+\end{proof}
+No condition such as $q>m$ is needed, because $\Z_p$ has prime order. We call the $E$ allowed by Lemma~\ref{l:mult} and~\eqref{eq:dl} the \emph{types}; they are found by listing the vectors $(k_0,k_i)$.
+
+\begin{lemma}[arithmetic progressions]\label{l:ap}
+For a type $E$ let $A(E)$ be the number of ordered triples of distinct indices $(a,b,c)$ with $2\rho_a=\rho_b+\rho_c$ on $E$. Then for every $x\in X$
+\[\sum_{x'\in X\setminus\{x\}}A(E_{x'-x})=d(d-1)(d-2)(m-1).\]
+In particular, if $A(E)=A_0$ for all types, then $A_0=(d-2)(m-1)$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{l:unif} for $\mu=2\rho_a-\rho_b-\rho_c$ and $s=0$, summed over the $d(d-1)(d-2)$ triples; $N-1=d(d-1)$.
+\end{proof}
+
+\begin{lemma}\label{l:T1}
+Suppose that every type has all $k_i\le1$. Then $X$ does not exist.
+\end{lemma}
+\begin{proof}
+Then $\rho_a(u)=\rho_c(u)$, $a\ne c$, implies $\rho_a(u)=0$, and the number $k$ of zero coordinates of $u$ satisfies $k(k-1)=m-1$; so $k\ge2$ does not depend on $u$, and $k<d$. Fix $a$ and $x$, and let $L=\{x'\in X:\rho_a(x')=\rho_a(x)\}$. For $c\ne a$ the set $M_c=\{x':(\rho_a-\rho_c)(x'-x)=0\}$ has $m$ elements by Lemma~\ref{l:unif}, and $M_c\subset L$. An $x'\in L\setminus\{x\}$ lies in exactly $k-1$ of the sets $M_c$. Counting pairs, $(|L|-1)(k-1)=(d-1)(m-1)$, so $|L|=kn+1$. Thus $kn+1$ divides $N$. Since $k^2N=(kn+1)(kn+k-1)+k^2-k+1$ and $\gcd(kn+1,k)=1$, $kn+1$ divides $m=k^2-k+1<kn+1$, a contradiction.
+\end{proof}
+
+For the last case we use Delsarte's inequalities for the set $X$ in the group $\F_p^d/\F_p\mathbf 1$, whose characters are $u\mapsto\zeta^{y\cdot\bar u}$, $y\in\F_p^d$. For a set $C$ of vectors $y$ that is invariant under permutations of the coordinates,
+\begin{equation}\label{eq:delsarte}
+0\le\frac1N\sum_{y\in C}\Bigl|\sum_{x\in X}\zeta^{y\cdot\bar x}\Bigr|^2=|C|+\sum_EB(E)\,K_C(E),\qquad K_C(E)=\sum_{y\in C}\zeta^{y\cdot\bar u},
+\end{equation}
+where $\bar u$ is any vector with value multiset $E$, and $B(E)=\frac1N\#\{(x,x'):E_{x'-x}=E\}$; $B(E)=B(-E)$.
+
+\begin{theorem}[computer-assisted]\label{t:composite}
+Let $d\le100$ and suppose that $N=d^2-d+1$ is not prime. Then there is no endpoint ETF in $\C^d$ whose entries are, after multiplication of vectors and coordinates by phases, $p$-th roots of unity for a prime $p>3$.
+\end{theorem}
+\begin{proof}
+For $d=19$ this is Corollary~\ref{c:19}. Otherwise $N$ is not a prime power, $p\mid N$ and $m=N/p>1$. Of the $116$ pairs $(d,p)$ with $d\le100$, $p>3$, $p\mid N$, $N$ not a prime power, all but ten ($d=12$, $p=19$ and the pairs with $d\ge24$ below) are excluded by Proposition~\ref{p:two}, by de Launey's condition, or because $\lceil\log_pN\rceil+1>(d-1)/2$ (Theorem~\ref{t:main}(ii),(iii)). For $d\le23$ these are:
+\begin{center}
+\begin{tabular}{rrrrl}
+$d$ & $N$ & $p$ & $m$ & excluded by\\ \hline
+$5$ & $21$ & $7$ & $3$ & $r$; de Launey, $\ell=3$\\
+$8$ & $57$ & $19$ & $3$ & de Launey, $\ell=3$\\
+$10$ & $91$ & $7$ & $13$ & de Launey, $\ell=13$\\
+$10$ & $91$ & $13$ & $7$ & de Launey, $\ell=7$\\
+$11$ & $111$ & $37$ & $3$ & Proposition~\ref{p:two}, $\ell=2$; de Launey, $\ell=3$\\
+$12$ & $133$ & $7$ & $19$ & de Launey, $\ell=19$\\
+$14$ & $183$ & $61$ & $3$ & de Launey, $\ell=3$\\
+$17$ & $273$ & $7$ & $39$ & de Launey, $\ell=3$\\
+$17$ & $273$ & $13$ & $21$ & de Launey, $\ell=7$\\
+$20$ & $381$ & $127$ & $3$ & de Launey, $\ell=3$\\
+$23$ & $507$ & $13$ & $39$ & Proposition~\ref{p:two}, $\ell=2$
+\end{tabular}
+\end{center}
+The remaining ten pairs are treated with Lemmas~\ref{l:mult}--\ref{l:T1} and~\eqref{eq:delsarte}:
+\begin{center}
+\begin{tabular}{rrrrrl}
+$d$ & $p$ & $m$ & $T$ & types & contradiction\\ \hline
+$37$ & $43$ & $31$ & $\langle2\rangle$, $w=14$ & none & Lemma~\ref{l:mult}\\
+$45$ & $283$ & $7$ & $w=47$ & none & Lemma~\ref{l:mult}\\
+$93$ & $199$ & $43$ & $w=99$ & none & Lemma~\ref{l:mult}\\
+$49$ & $181$ & $13$ & $w=45$ & $k_0=4$, $k_i\le1$ & Lemma~\ref{l:T1}\\
+$24$ & $7$ & $79$ & $\{1,2,4\}$ & $2$, $A=1638$ & Lemma~\ref{l:ap}: $(d-2)(m-1)=1716$\\
+$57$ & $31$ & $103$ & $\langle2\rangle$, $w=5$ & $12$, $A=5620$ & Lemma~\ref{l:ap}: $5610$\\
+$84$ & $19$ & $367$ & $\{1,7,11\}$ & $8$, $A=30066$ & Lemma~\ref{l:ap}: $30012$\\
+$73$ & $7$ & $751$ & $\{1,2,4\}$ & $4$ & Lemma~\ref{l:ap}, integrality\\
+$12$ & $19$ & $7$ & $\{1,7,11\}$ & $8$ & local count, integrality\\
+$33$ & $7$ & $151$ & $\{1,2,4\}$ & $6$ & \eqref{eq:delsarte}
+\end{tabular}
+\end{center}
+For $d=37,45,93$ the equations of Lemma~\ref{l:mult} have no solution (e.g.\ $d=37$: $k_0\in\{37,23,9\}$ and $k_0(k_0-1)>30$). For $d=49$ the only solution is $k_0=4$, $k_i\le1$. For $d=24$ we also see directly that $k_0=0$ for both types, so each $\rho_a$ is injective on $X$, impossible as $N>p$.
+
+$d=73$: the types are $E=4[0]+10Q+13N'$, $4[0]+13Q+10N'$ with $A=52788$, and $13[0]+7Q+13N'$, $13[0]+13Q+7N'$ with $A=53436$; here $Q=\{1,2,4\}$, $N'=\{3,5,6\}$. If $b$ of the $5256$ elements $x'\ne x$ give $k_0=13$, Lemma~\ref{l:ap} gives $52788\cdot5256+648b=53250\cdot5256$, so $b=11242/3$, not an integer.
+
+$d=12$: the types are $2O+O'+O''$ ($k_0=0$, six types) and $3[0]+O+O'+O''$ ($k_0=3$, two types). Fix $x$ and $a$, and sort the $x'\ne x$ according to the coordinate $a$ of $u=x'-x$: (zero coordinate?, number of $c\ne a$ with $\rho_c(u)=\rho_a(u)$, $\alpha$, $\beta$), where $\alpha=\#\{(b,c):2\rho_a(u)=\rho_b(u)+\rho_c(u)\}$ and $\beta=\#\{(b,c):2\rho_b(u)=\rho_a(u)+\rho_c(u)\}$, $b\ne c$, both $\ne a$. Only the classes $(0,0,4,4)$, $(0,0,6,10)$, $(0,1,6,4)$, $(1,2,2,2)$ occur. Lemma~\ref{l:unif} for $\rho_a-\rho_c$, $2\rho_a-\rho_b-\rho_c$, $2\rho_b-\rho_a-\rho_c$ ($s=0$) gives for their numbers $n_1,\dots,n_4$:
+\[n_1+n_2+n_3+n_4=132,\quad n_3+2n_4=66,\quad 4n_1+6n_2+6n_3+2n_4=660,\quad 4n_1+10n_2+4n_3+2n_4=660,\]
+whose unique solution has $n_4=33/4$.
+
+$d=33$: the types are $E_0^\pm=5Q+6N'$, $6Q+5N'$ ($A=4500$), $E_3^\pm=3[0]+3Q+7N'$, $3[0]+7Q+3N'$ ($A=4596$), $E_9^\pm=9[0]+3Q+5N'$, $9[0]+5Q+3N'$ ($A=4788$). Let $B_k=B(E_k^+)+B(E_k^-)$. Then $B_0+B_3+B_9=1056$ and, by Lemma~\ref{l:ap}, $B_3+3B_9=1650$; so $B_0=2B_9-594$, $B_3=1650-3B_9$. Let $C_2$ be the set of $y$ with one coordinate each equal to $2,4,6$ and the others $0$, and $C_3$ the set of $y$ with one coordinate $3$, two coordinates $4$, one coordinate $6$ and the others $0$. The values $\frac12(K_C(E_k^+)+K_C(E_k^-))$ are rational integers or halves:
+\begin{center}
+\begin{tabular}{rrrrr}
+$C$ & $|C|$ & $k=0$ & $k=3$ & $k=9$\\ \hline
+$C_2$ & $32736$ & $-276$ & $-52$ & $102$\\
+$C_3$ & $491040$ & $-895/2$ & $-570$ & $-374$
+\end{tabular}
+\end{center}
+So~\eqref{eq:delsarte} reads $110880-294B_9\ge0$ for $C_2$ and $-183645+441B_9\ge0$ for $C_3$. Twice the second plus three times the first is $-34650\ge0$, a contradiction.
+\end{proof}
+The types, the values of $A$ and the local counts were computed by two independent programs; the values $K_C$ by a direct combinatorial sum and by a generating function. With all Delsarte inequalities for $y$ of weight at most $3$ the case $d=33$ forces $B_9=2640/7$ (from $C_2$ and the set $C_1$ of $y$ with one coordinate $1$ and one $4$); weight $4$ gives the contradiction. The local system for $(x,a)$ alone, with all the linear forms of Lemma~\ref{l:unif}, does not exclude $d=33$; it shows that every $\rho_a$ is uniform on $X$.
+
+\begin{remark}
+For $d=8,10,12,14$ there is also an independent check by a search without multipliers: after normalizing two elements of $X$, the remaining $N-2$ elements form a clique in a graph of ``partners'', and the $(N-3)$-core of this graph is empty. Two independent implementations agree.
+\end{remark}
+
 \section{Roots of unity of composite order in dimension $7$}\label{s:d7}
 
 In this section $d=7$, $n=6$ and $N=43$. We ask whether, after multiplying the vectors and the coordinates by phases, all entries of an endpoint ETF in the flat basis can be $m$-th roots of unity for some $m\ge2$. A solution for $m$ is also a solution for every multiple of $m$, so the question is about the divisibility poset of $m$.
@@ -296,6 +412,8 @@ We do not know whether finitely many $m$ suffice for $d=7$. An argument with $p$
 \bibitem{BRC} R.~H.~Bruck and H.~J.~Ryser, \emph{The nonexistence of certain finite projective planes}, Canad.\ J.\ Math.\ 1 (1949), 88--93.
 \bibitem{LL00} T.~Y.~Lam and K.~H.~Leung, \emph{On vanishing sums of roots of unity}, J.\ Algebra 224 (2000), 91--109.
 \bibitem{PR98} B.~Poonen and M.~Rubinstein, \emph{The number of intersection points made by the diagonals of a regular polygon}, SIAM J.\ Discrete Math.\ 11 (1998), 135--156.
+\bibitem{dL84} W.~de Launey, \emph{On the non-existence of generalised Hadamard matrices}, J.\ Statist.\ Plann.\ Inference 10 (1984), 385--396.
+\bibitem{EFO15} R.~Egan, D.~L.~Flannery and P.~\'O~Cath\'ain, \emph{Classifying cocyclic Butson Hadamard matrices}, in: Algebraic Design Theory and Hadamard Matrices, Springer Proc.\ Math.\ Stat.\ 133, 2015, 93--106.
 \bibitem{BL15} M.~A.~Bennett and A.~Levin, \emph{The Nagell--Ljunggren equation via Runge's method}, Monatsh.\ Math.\ 177 (2015), 15--31; arXiv:1312.4037.
 \bibitem{BM02} Y.~Bugeaud and M.~Mignotte, \emph{L'\'equation de Nagell--Ljunggren $\frac{x^n-1}{x-1}=y^q$}, Enseign.\ Math.\ (2) 48 (2002), 147--168.
 \bibitem{Gl90} D.~Gluck, \emph{A note on permutation polynomials and finite geometries}, Discrete Math.\ 80 (1990), 97--100.

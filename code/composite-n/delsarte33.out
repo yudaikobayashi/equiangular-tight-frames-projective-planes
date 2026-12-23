@@ -1,0 +1,16 @@
+sanity d=3 pattern (1,): |C|=3 direct=0.000000 formula=-0.000000
+sanity d=3 pattern (1, 2): |C|=6 direct=0.000000 formula=-0.000000
+sanity d=3 pattern (1, 1): |C|=3 direct=0.000000 formula=-0.000000
+sanity d=3 pattern (2, 3, 6): |C|=6 direct=0.000000 formula=-0.000000
+C2 |C|=32736 k0=0: Re K(E+)=-276, Re K(E-)=-276, mean=-276
+C2 |C|=32736 k0=3: Re K(E+)=-52, Re K(E-)=-52, mean=-52
+C2 |C|=32736 k0=9: Re K(E+)=102, Re K(E-)=102, mean=102
+C3 |C|=491040 k0=0: Re K(E+)=-895/2, Re K(E-)=-895/2, mean=-895/2
+C3 |C|=491040 k0=3: Re K(E+)=-570, Re K(E-)=-570, mean=-570
+C3 |C|=491040 k0=9: Re K(E+)=-374, Re K(E-)=-374, mean=-374
+C1 |C|=1056 k0=0: Re K(E+)=34, Re K(E-)=34, mean=34
+C1 |C|=1056 k0=3: Re K(E+)=-22, Re K(E-)=-22, mean=-22
+C1 |C|=1056 k0=9: Re K(E+)=13, Re K(E-)=13, mean=13
+C2: 110880 + (-294) B9 >= 0
+C3: -183645 + (441) B9 >= 0
+C1: -55440 + (147) B9 >= 0

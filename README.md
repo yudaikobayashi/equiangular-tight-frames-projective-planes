@@ -29,7 +29,9 @@ What is proved here:
   a non-Desarguesian cyclic projective plane of order d−1 and a non-Desarguesian projective plane of prime order p.
 - **Self-conjugate primes** (`paper/roots-of-unity.pdf`). If the Gram matrix lies in Z[ζ_m] and a prime divisor ℓ ∤ m of d−1 has a power
   ≡ −1 mod m, there is no such ETF. For example, none of the 343 vectors in C^19 has entries that are roots of unity of 7-power order.
-- **Roots of unity in C^7** (`paper/roots-of-unity.pdf`, Section 4). No ETF of 43 vectors in C^7 has entries that are m-th roots of unity
+- **Composite N** (`paper/roots-of-unity.pdf`, Section 4). For d ≤ 100 with N = d²−d+1 not prime, no such ETF has entries that are
+  p-th roots of unity (p > 3 prime, up to phases); d = 19 is the corollary above (computer-assisted, two independent programs).
+- **Roots of unity in C^7** (`paper/roots-of-unity.pdf`, Section 5). No ETF of 43 vectors in C^7 has entries that are m-th roots of unity
   (up to phases) when the 19-smooth part of m is at most 240 or divides 360 (computer-assisted, two independent programs).
 - **Small cases** (`paper/transitive.pdf`). No such ETF in C^7 has a unitary symmetry of order 43, and none in C^11 (111 vectors)
   has one of order 37. The symmetry group of 43 such vectors in C^7 (antiunitary ones included) is cyclic of order 1, 2, 3, 6 or 7;
@@ -51,6 +53,7 @@ The literature search did not include MathSciNet or zbMATH.
 - `code/transitive-survey.py` — which d are settled for transitive ETFs (Python 3).
 - `code/transitive-exclusion.py` — the case check for transitive ETFs with d ≤ 300 (Python 3, NumPy, SymPy).
 - `code/transitive-exclusion-1000.py`, `code/transitive-codes.py` — the further tests for 300 < d ≤ 1000 (Theorem 18).
+- `code/composite-n/` — the checks for composite N (Python).
 - `code/d7-roots/` — the searches for roots of unity in C^7 (C++, Python).
 - `code/d7-symmetry/` — the symmetry computations for C^7 (C, Python; `make-table.py` writes the table `interval-bb.c` reads).
 - `code/prime-roots-check.cpp` — the check for d = 9, 18, 28 (C++).
