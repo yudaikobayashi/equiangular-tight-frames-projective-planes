@@ -84,7 +84,7 @@ For a transitive group, $N$ divides $|G_0|$ (proof of Theorem~\ref{thm:main}), s
 \end{proof}
 
 \begin{remark}
-For $d=11$ the argument does not need the nonexistence of the projective plane of order $10$. The first values of $d$ with $d-1$ not a prime power that are covered neither by Corollary~\ref{cor:selfconj} nor by Theorem~\ref{thm:main} together with the Bruck--Ryser theorem are $19,23,29,31,37,45$; for $d=25,51,76$ Theorem~\ref{thm:main} reduces the question to abelian planar difference sets of orders $24,50,75$ (\texttt{code/transitive-survey.py}).
+For $d=11$ the argument does not need the nonexistence of the projective plane of order $10$. The first values of $d$ with $d-1$ not a prime power that are covered neither by Corollary~\ref{cor:selfconj} nor by Theorem~\ref{thm:main} together with the Bruck--Ryser theorem are $19,23,29,31,37,45$; for $d=25,51,76$ Theorem~\ref{thm:main} reduces the question to abelian planar difference sets of orders $24,50,75$ (\texttt{code/transitive-survey.py}). Theorem~\ref{thm:300} below settles all $d\le300$, with a computer.
 We found no earlier statement of Theorem~\ref{thm:main} or of Corollary~\ref{cor:711}, after a search that did not include MathSciNet or zbMATH. The ETFs with a regular abelian group of diagonal symmetries are the harmonic ETFs~\cite{XZG05,DF07}; what is new is that transitivity and the condition on $N$ force this.
 \end{remark}
 
@@ -113,8 +113,106 @@ So an element of order $3$ has type $(3,3,1)$, and as every subgroup $\Z_3^2$ of
 Numerical searches (Levenberg--Marquardt from many random starts, with each of the three symmetry types $\Z_7$, $\Z_3$, $\Z_7\rtimes\Z_3$ imposed and without symmetry) found no ETF of $43$ vectors in $\C^7$, while the same programs found the Singer frames for $d=4,5,6,8$ with every symmetry type they have. This is no proof. All $74\,950$ solutions found for $d=4,5,6,8$ have the triple products of a Singer frame.
 \end{remark}
 
+\section*{Transitive symmetry groups for $d\le300$}
+In this section $X$ is an endpoint ETF in $\C^d$ with a transitive symmetry group. Then $G=G_0$ is transitive (proof of Theorem~\ref{thm:main}). Put $M=K_0$, $L=G/M\subseteq S_d$ and $r=N/|M|$, the number of $M$-orbits on $X$ (Lemma~\ref{lem:basic}(b)). We have $\gcd(N,2d(d-1))=1$. If $r=1$, the proof of Theorem~\ref{thm:main} gives an abelian planar difference set of order $d-1$. The purpose of the section is the following theorem.
+
+\begin{theorem}\label{thm:300}
+Let $3\le d\le300$. If there is an endpoint ETF in $\C^d$ with a transitive symmetry group, then $d-1$ is a prime power.
+\end{theorem}
+
+The proof excludes the case $r>1$ when $d-1$ is not a prime power, with the lemmas below and a computer. For $r=1$ it uses Gordon's theorem~\cite{Gor94} that the order of an abelian planar difference set is a prime power if it is less than $2\,000\,000$.
+
+\begin{lemma}\label{lem:D}
+Let $A=\widehat M$, let $\chi_k\in A$ be as in Theorem~\ref{thm:main}, and $D=\sum_k[\chi_k]\in\Z[A]$, with coefficients $m_c$. Then $DD^{(-1)}=(d-1)+rA$. So $|\psi(D)|^2=d-1$ for every character $\psi\ne1$ of $A$, $\sum_cm_c=d$ and $\sum_cm_c(m_c-1)=r-1$.
+\end{lemma}
+\begin{proof}
+The permutation module of $M$ on $X$ is $r$ times the regular one. By the proof of Lemma~\ref{lem:basic}(c) it is the sum of the trivial character and of all $\chi_k\bar\chi_l$, $k\ne l$. Compare multiplicities.
+\end{proof}
+
+\begin{lemma}[self-conjugacy]\label{lem:sc}
+Let $p\nmid t$ be a prime and $E$ a multiset of $t$ elements of $\Z_p$ with $|\psi(E)|^2=t-1$ for all $\psi\ne1$. If $\ell\ne p$ is a prime divisor of $t-1$ of even order modulo $p$, then $v_\ell(t-1)$ is even and $p<t$. By Lemma~\ref{lem:D} this applies to $t=d$ and every prime divisor $p$ of $|M|$.
+\end{lemma}
+\begin{proof}
+As in Corollary~\ref{cor:selfconj}, $v_\ell(t-1)=2e$ is even and $\alpha=\psi(E)\equiv0\pmod{\ell^e}$. So all coefficients of $E$ are congruent modulo $\ell^e$, $e\ge1$. They are not all $0$ modulo $\ell$, since $\ell\nmid t$. So all $p$ coefficients are positive, $p\le t$, and $p\ne t$. (Apply this to the image of $D$ in a quotient of $A$ of order $p$; $\gcd(N,d)=1$.)
+\end{proof}
+
+\begin{lemma}\label{lem:hall}
+$r$ divides $|L|$; so $v_p(r)\le v_p(d!)$ for all primes $p$. If $d-1$ is not a square, $G$ contains a transitive subgroup $H\supseteq M$ whose order is odd and divisible only by primes dividing $N$, and $H\cap K_0=M$.
+\end{lemma}
+\begin{proof}
+$L$ permutes the $r$ orbits of the normal subgroup $M$ transitively. If $d-1$ is not a square, $|G|$ is odd by Theorem~8 of~\cite{Kob26b}, so $G$ is solvable by the Feit--Thompson theorem. Let $H$ be a Hall subgroup for the set of primes dividing $N$. For $x\in X$ the number $|H|/|H\cap G_x|$ is divisible by the part of $|G|/|G_x|=N$ belonging to these primes, which is $N$. The normal subgroup $M$ has order dividing $N$, so it lies in $H$.
+\end{proof}
+If $d-1$ is not a square we replace $G$ by $H$; so $G$ is then solvable and all prime divisors of $|G|$ divide $N$.
+
+\begin{lemma}[multipliers]\label{lem:mult}
+Let $n_1>r$ be a divisor of $d-1$ and $t$ an integer which is congruent to a power of $p$ modulo $\exp A$ for every prime $p\mid n_1$. Then a translate of $D$, the same for all such $t$, is fixed by $x\mapsto tx$.
+\end{lemma}
+\begin{proof}
+Hall's argument applies to multisets. Let $S=D^{(t)}D^{(-1)}-rA$. For $\psi\ne1$ we have $\psi(D^{(t)})=\sigma_t(\psi(D))$, and $\sigma_t$ fixes every prime ideal above $n_1$; so $\psi(S)$ is divisible by $n_1$, and the trivial character has the value $d^2-r|A|=d-1$ on $S$. As $\gcd(|A|,n_1)=1$, all coefficients of $S$ are divisible by $n_1$. They are at least $-r>-n_1$, so they are not negative. From $SS^{(-1)}=(d-1)^2$ we get $S=(d-1)[g]$, and then $D^{(t)}=D+g$. As $\gcd(d,|A|)=1$, one translate of $D$ has sum $0$ in $A$; for it $dg=0$, so $g=0$.
+\end{proof}
+
+\begin{lemma}[classes]\label{lem:cls}
+Call $k$ and $l$ equivalent if $\chi_k=\chi_l$; the classes have the sizes $m_c$. Let $C=C_G(M)$. Then $C/M$ preserves every class, and $G/C$ is a subgroup of $\Aut M$. So $v_q(r)\le v_q(|\Aut M|)+\sum_cv_q(m_c!)$ for every prime $q$.
+\end{lemma}
+\begin{proof}
+Conjugation by $P_\sigma\Delta\in C$ permutes the entries of the diagonal matrices in $M$ by $\sigma$ and fixes each of them up to a scalar. So there is $\tau\in A$ with $\chi_{\sigma k}=\chi_k\tau$ for all $k$, and $D+\tau=D$. If $\tau\ne0$ then $\psi(\tau)\ne1$ and $\psi(D)=0$ for some $\psi$, a contradiction. The rest follows from $r\mid|L|=|C/M|\,|G/C|$.
+\end{proof}
+
+\begin{lemma}\label{lem:sylow}
+Let $p$ be a prime divisor of $N$, and suppose that $G$ has a normal abelian Sylow $p$-subgroup $P$. Then $P\subseteq M$.
+\end{lemma}
+\begin{proof}
+Let $\widehat G\subset SU(d)$ be the preimage of $G$, a finite group, and $\rho$ its representation on $\C^d$. For an orbit $O$ of $G$ on the lines $\C u_k$ let $\rho_O$ be the representation on their span, and let $\omega$ be the number of orbits. By the proof of Lemma~\ref{lem:basic}(c), the permutation character on $X$ is $\pi_X=\rho\bar\rho-\pi+1$, where $\pi$ is the permutation character on the $d$ lines. As $G$ is transitive on $X$, $1=\langle\rho,\rho\rangle-\omega+1$. So $\langle\rho,\rho\rangle=\omega$, and the $\rho_O$ are irreducible (and distinct).
+
+Since $p\nmid d$, the preimage of $P$ in $\widehat G$ is the product of the scalars of $SU(d)$ and a group isomorphic to $P$; so it is an abelian normal subgroup, of index prime to $p$. By Ito's theorem $|O|=\dim\rho_O$ is prime to $p$. The orbits of the normal subgroup $P$ on $O$ have the same length, a power of $p$ dividing $|O|$. So $P$ fixes all lines $\C u_k$.
+\end{proof}
+
+\begin{lemma}[elements of prime order]\label{lem:elt}
+Let $g\in G\setminus M$ have prime order $q\nmid d$, and let it fix $t=d-kq$ of the lines $\C u_k$. Then one of the following holds.
+\begin{enumerate}
+\item[(a)] $g$ fixes $f=t^2-t+1$ elements of $X$. They lie in a space of dimension $D'=t+k$. So $f\le D'^2$, and if $f>D'$, then $\frac{d-1}{d^2}\ge\frac{f-D'}{D'(f-1)}$.
+\item[(b)] $g$ fixes no element of $X$, $q\mid N$, $q\mid t^2-t+1$, $t\ge2$, and Lemma~\ref{lem:sc} applies to $p=q$ and this $t$.
+\end{enumerate}
+If moreover $q\nmid|M|$ and $g$ centralises $M$, then $|M|$ divides $t^2-t+1$ in case (a), and $r\ge q+kq(q-1)$ in case (b).
+\end{lemma}
+\begin{proof}
+We use Lemma~\ref{lem:fix}. The fixed elements lie in one eigenspace; it is spanned by the $t$ fixed lines and one vector for each cycle. The inequalities are Gerzon's and Welch's bounds. If there is no fixed element, then $|\operatorname{tr}U|^2=t-1$, and $\operatorname{tr}U$ is the sum of the $t$ entries of $\Delta$ at the fixed lines. We may take $U^q=I$; then these entries are $q$-th roots of unity, and the same holds for the powers of $U$. The norm of $\operatorname{tr}U-t$ is divisible by $q$, so $t^2\equiv t-1\pmod q$; and $t\ne1$, as $t^2-t+1=1$ has no divisor $q$.
+
+Let $g$ centralise $M$ and $q\nmid|M|$. In case (a) $M$ acts on the set of $f$ fixed elements, semiregularly. In case (b) no $ag^j$ with $a\in M$, $q\nmid j$ has a fixed element, since $(ag^j)^{|M|}=g^{j|M|}$ has none. As $\gcd(q|M|,d)=1$, $M\times\langle g\rangle$ lifts to an abelian group of matrices; the fixed lines give a multiset $E$ of $t$ of its characters, and $|(ag^j)(E)|^2=t-1$ for $q\nmid j$. Let $S$ be the sum of the squares of the multiplicities of $E$, and $S'$ the same for the restrictions to $M$. Summation over $a$ and $j$ gives $qS=S'+(q-1)(t-1)$, and $S\ge t$; so $S'-t\ge q-1$. By Lemma~\ref{lem:cls} $g$ preserves the classes, so $m_c=m'_c+k_cq$, where $m'_c$ is the number of fixed lines in the class $c$, $\sum_cm_c'^2=S'$ and $\sum_ck_c=k$. Hence $r-1=\sum_cm_c(m_c-1)\ge(S'-t)+\sum_c(k_c^2q^2-k_cq)\ge(q-1)+kq(q-1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:300}]
+There are $219$ values of $d\le300$ for which $d-1$ is not a prime power. The program \texttt{code/transitive-exclusion.py} runs through them, through all proper divisors $|M|$ of $N$, and through the abelian groups of order $|M|$, and applies the following tests.
+\begin{enumerate}
+\item Lemma~\ref{lem:sc} for the primes dividing $|M|$, and $v_q(r)\le v_q(d!)$.
+\item For the primes $q\mid r$, $q\nmid|M|$: $L$ has an element of order $q$, and it is the image of an element of order $q$ of $G$; Lemma~\ref{lem:elt} must allow some $t$.
+\item Lemma~\ref{lem:cls}, with the maximum of $\sum_cv_q(m_c!)$ over all $(m_c)$ such that $\sum_cm_c\le d$ and $\sum_cm_c(m_c-1)$ is at most $r-1$. If $q\nmid|M|\,|\Aut M|$, then the element in (2) centralises $M$, and the last part of Lemma~\ref{lem:elt} is used too.
+\item If Lemma~\ref{lem:mult} gives multipliers, a complete search for the multisets $D$ which are invariant under them and satisfy Lemma~\ref{lem:D}.
+\item If $d-1$ is not a square: Lemma~\ref{lem:sylow} for the primes $q\mid r$ with $q\nmid|M|\,|\Aut M|$, as follows.
+\end{enumerate}
+In (5) $L$ is solvable, and its prime divisors divide $N$. A transitive constituent of $L$ of degree $s$ is contained in an iterated wreath product of primitive solvable groups, subgroups of $\mathrm{AGL}(k_i,p_i)$ with $\prod p_i^{k_i}=s$. Call it \emph{good} for $q$ if $q$ divides no $|GL(k_i,p_i)|$ and $p_i\ne q$ except possibly for the group acting inside the smallest blocks. In this case its Sylow $q$-subgroup is normal and abelian. If all constituents are good for $q$, then the Sylow $q$-subgroup of $L$ is normal and abelian. Its preimage in $G$ centralises $M$, since $q\nmid|\Aut M|$, so it is the product of $M$ and an abelian Sylow $q$-subgroup of $G$, which is normal in $G$. This contradicts Lemma~\ref{lem:sylow}. So for each such $q$ there is a constituent which is not good, and the program checks whether the sum of the degrees can be at most $d$. If $M\ne1$, the same argument applies to the orbits of $C/M$, which contains the Sylow $q$-subgroups of $L$; an orbit of length $s$ lies in one class, so $s(s-1)\le r-1$.
+
+These tests exclude all cases except $d=101$ with $|M|\in\{1,3,7,37\}$.
+
+\emph{The case $d=101$.} Here $N=3\cdot7\cdot13\cdot37$, and $d-1=100$ is a square. By Lemma~\ref{lem:elt} an element of order $2$ of $G$ has $t\le11$, and an element of order $37$ outside $M$ has $t=64$: for $t=27$ the inequality in (a) fails, and in (b) Lemma~\ref{lem:sc} with $\ell=2$ excludes $t-1=26$.
+
+Let $|M|\in\{1,3,7\}$. Elements of order $2$ and $37$ of $L$ are images of elements of the same order, so these restrictions hold in $L$. Let $g\in L$ have order $37$; it is a cycle of length $37$. Let $\Delta$ be the smallest block of $L$ containing its support, $\delta=|\Delta|$, and let $K$ be the normal closure of $g$ in the stabiliser $L_\Delta$. Then $K$ acts trivially outside $\Delta$. The group $L_\Delta$ is primitive on $\Delta$: if $g$ moves a block of $b$ elements it moves $37b$ elements, so $b=1$, and otherwise its support lies in one block.
+If $\delta\ge40$, then by Jordan's theorem on primitive groups containing a cycle of prime length, $L_\Delta$ induces at least the alternating group on $\Delta$, and so does its normal subgroup $K$. So $K$ contains a product of two transpositions, with $t=97$, a contradiction.
+If $\delta\le39$, an element of order $2$ of $K$ has $t\ge62$; so $|K|$ is odd. $K$ is transitive on $\Delta$, and primitive for the same reason as $L_\Delta$; so $\delta$ is an odd prime power, $\delta=37$ and $K\subseteq\mathrm{AGL}(1,37)$. Hence $\langle g\rangle$ is normal in $L_\Delta$. If $\Delta$ had another image $\Delta'$ under $L$, the product of $g$ and a conjugate acting on $\Delta'$ would have $t=27$. So $L_\Delta=L$ and $\langle g\rangle$ is normal in $L$; and it is a Sylow subgroup of $L$, as a group of order $37^2$ would also contain an element with $t=27$. Since $37\nmid|\Aut M|$, its preimage in $G$ is $M\times\Z_{37}$. So $G$ has a normal Sylow subgroup of order $37$, contrary to Lemma~\ref{lem:sylow}.
+
+Let $|M|=37$. Then $r=273$. As $13$ divides $r$ and not $|\Aut M|=36$, there is an element $g$ of order $13$ in $C/M$. As $2\cdot13\cdot12>272$, two classes cannot both have $13$ elements, and a class has at most $17$. So $g$ is a cycle of length $13$ inside the only class $c$ with at least $13$ elements, and $L$ preserves $c$. The normal closure $K$ of $g$ in $L$ acts trivially outside $c$. An element of order $2$ of $K$ would have $t\ge84$; so $|K|$ is odd. The orbit of $K$ containing the support of $g$ has at most $17$ elements, and $K$ is primitive on it, as above. So its length is $13$ or $17$; it is not $17$, as $13\nmid16$. So it is $13$, and since $K$ is generated by cycles of length $13$ and $|c|\le17$, $K$ acts trivially on the rest of $c$; hence $K\subseteq\mathrm{AGL}(1,13)$ and $K=\langle g\rangle$. It is a Sylow $13$-subgroup of $L$, as $13^2\nmid17!$. As before, $G$ has a normal Sylow subgroup of order $13$, contrary to Lemma~\ref{lem:sylow}.
+\end{proof}
+
+\begin{remark}
+Some cases are short. For $d=23$, $N=3\cdot13^2$ and $13^2\nmid23!$, so $13$ divides $|M|$; but $2$ is a primitive root modulo $13$ and $v_2(22)=1$, contrary to Lemma~\ref{lem:sc}. For $d=31$, $N=7^2\cdot19$; by Lemma~\ref{lem:sc} with $\ell=3$ and $\ell=2$ neither $7$ nor $19$ divides $|M|$, so $M=1$. An orbit of $L$ of length at most $31$ on which an element of order $19$ acts nontrivially has length $19$, and the Sylow $19$-subgroup of $L=G$ is normal and abelian, contrary to Lemma~\ref{lem:sylow}.
+
+As a control, the tests (1), (4) were applied to the values $d\le33$ for which cyclic planar difference sets exist; they did not exclude any quotient of such a difference set.
+The program does not verify Gordon's theorem. Theorem~\ref{thm:300} says nothing about ETFs without a transitive group.
+\end{remark}
+
 \begin{thebibliography}{9}
 \bibitem{DF07} C.~Ding, T.~Feng, \emph{A generic construction of complex codebooks meeting the Welch bound}, IEEE Trans.\ Inform.\ Theory 53 (2007) 4245--4250.
+\bibitem{Gor94} D.~M.~Gordon, \emph{The prime power conjecture is true for $n<2{,}000{,}000$}, Electron.\ J.\ Combin.\ 1 (1994), R6.
 \bibitem{Kob26b} Y.~Kobayashi, \emph{Quaternionic tight simplices from Fano planes, and their symmetries of order two}, 2026, \texttt{https://github.com/yudaikobayashi/quaternionic-simplices-fano-planes}.
 \bibitem{Kob26} Y.~Kobayashi, \emph{Equiangular tight frames of $d^2-d+1$ vectors are flat}, 2026, \texttt{https://github.com/yudaikobayashi/maximal-complex-etf-flat}.
 \bibitem{XZG05} P.~Xia, S.~Zhou, G.~B.~Giannakis, \emph{Achieving the Welch bound with difference sets}, IEEE Trans.\ Inform.\ Theory 51 (2005) 1900--1907.

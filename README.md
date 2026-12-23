@@ -20,10 +20,15 @@ What is proved here:
   up to equivalence it is an isolated point in the space of all such ETFs.
 - **Transitive ETFs** (`paper/transitive.pdf`, Theorem 2). Conjecture A holds if the symmetry group is transitive on the vectors
   and every prime divisor of N is larger than d.
+- **Transitive ETFs for d ≤ 300** (`paper/transitive.pdf`, Theorem 9). If such an ETF with a transitive symmetry group exists in C^d,
+  d ≤ 300, then d−1 is a prime power. The proof uses a computer and Gordon's theorem on abelian planar difference sets.
+- **Entries of prime order** (`paper/roots-of-unity.pdf`). If N = p is prime and all entries are p-th roots of unity, Conjecture B holds.
+  Conjecture A holds for d = 3, 4, 6, and with a computer for d = 9, 18, 28. In general, a counterexample to A of this kind would give
+  a non-Desarguesian projective plane of prime order p.
 - **Small cases** (`paper/transitive.pdf`). No such ETF in C^7 has a unitary symmetry of order 43, and none in C^11 (111 vectors)
   has one of order 37. The symmetry group of 43 such vectors in C^7 has order dividing 42.
 
-The proofs are by hand. The conjectures are open; `paper/conjecture.pdf` lists the evidence and the reasons for caution.
+The other proofs are by hand, except where a computer is mentioned. The conjectures are open; `paper/conjecture.pdf` lists the evidence and the reasons for caution.
 The literature search did not include MathSciNet or zbMATH.
 
 > Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed.
@@ -32,8 +37,11 @@ The literature search did not include MathSciNet or zbMATH.
 
 - `paper/conjecture.tex`, `.pdf` — the conjectures, the evidence, and the rigidity theorem.
 - `paper/transitive.tex`, `.pdf` — ETFs with a transitive symmetry group.
+- `paper/roots-of-unity.tex`, `.pdf` — ETFs whose entries are roots of unity of prime order.
 - `code/rigidity-check.py` — numerical check of the rigidity theorem for small d (NumPy, SymPy).
 - `code/transitive-survey.py` — which d are settled for transitive ETFs (Python 3).
+- `code/transitive-exclusion.py` — the case check for transitive ETFs with d ≤ 300 (Python 3, NumPy, SymPy).
+- `code/prime-roots-check.cpp` — the check for d = 9, 18, 28 (C++).
 - `code/*.out` — their outputs.
 
 ## License

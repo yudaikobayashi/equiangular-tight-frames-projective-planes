@@ -1,0 +1,101 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+
+\title[ETFs with entries of prime order]{Equiangular tight frames of $d^2-d+1$ vectors whose entries are roots of unity of prime order}
+\author{Yudai Kobayashi}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textit{Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed.}
+
+\medskip
+Let $d\ge3$, $n=d-1$ and $N=d^2-d+1$. An \emph{endpoint ETF} is an equiangular tight frame of $N$ vectors in $\C^d$. By~\cite{Kob26} there is a unique orthonormal basis in which all entries have modulus $1/\sqrt d$. We write $\sqrt d\,x=(x_1,\dots,x_d)$ in this basis, with $|x_a|=1$. For two different vectors
+\begin{equation}\label{eq:n}
+\Bigl|\sum_a x_a\bar x'_a\Bigr|^2=n ,
+\end{equation}
+and for $a\ne b$ the $N$ numbers $x_a\bar x_b$, $x\in X$, have sum $0$, because the frame is tight. Conjecture~A of~\cite{Kob26d} says that $X$ comes from an abelian planar difference set. We consider the case in which entries are roots of unity. The order of the root of unity is a real restriction, but the vectors are not assumed to form a group.
+
+\section{Two vectors}
+\begin{proposition}\label{p:two}
+Let $x\ne x'$ be vectors of an endpoint ETF, multiplied by phases so that all $x_a\bar x'_a$ are $q^k$-th roots of unity, $q$ prime. Then $q$ divides $N$. If $\ell$ is a prime divisor of $n$ with odd exponent in $n$, then $\ell$ has odd order modulo $q$.
+\end{proposition}
+\begin{proof}
+Let $x_a\bar x'_a=\zeta^{\delta_a}$ with a primitive $q^k$-th root of unity $\zeta$. By~\eqref{eq:n}, $1+\sum_{a\ne b}\zeta^{\delta_a-\delta_b}=0$. This is a sum of $N$ roots of unity; so the cyclotomic polynomial $\Phi_{q^k}$ divides a polynomial with value $N$ at $1$, and $q=\Phi_{q^k}(1)$ divides $N$. Since $\gcd(n,N)=1$, $\ell\ne q$. If the order of $\ell$ modulo $q$ is even, then $-1$ is a power of $\ell$ modulo $q$, hence modulo $q^k$, and complex conjugation fixes every prime ideal of $\Z[\zeta]$ above $\ell$. So for $\alpha=\sum_a\zeta^{\delta_a}$ the exponent of such an ideal in $\alpha\bar\alpha=n$ is even. As $\ell$ is unramified, the exponent of $\ell$ in $n$ is even.
+\end{proof}
+The first statement for unital frames (all entries roots of unity) is in~\cite{STDH07}, and the second argument is the classical one of self-conjugacy; here only two vectors are used. For $d=7$, $N=43$, $2$ has order $14$ modulo $43$; so no two vectors of an ETF of $43$ vectors in $\C^7$ differ by phases of prime power order.
+
+\section{Entries of prime order}
+Let $p>3$ be a prime and suppose that, after multiplying the vectors and the coordinates by phases, all entries are $p$-th roots of unity. We write the exponents: $X\subset\F_p^d/\F_p\mathbf 1$, and we may assume $0\in X$. Let $U$ be the linear span of $X$ and $r=\dim U$. The harmonic ETFs from difference sets in $\Z_p$ are those with $N=p$ and $r=1$: then $X=\F_p\cdot(g_1,\dots,g_d)$, where $\{g_a\}$ is the difference set.
+
+\begin{theorem}\label{t:main}
+\begin{enumerate}
+\item[(i)] $p$ divides $N$. For $x\ne x'$ in $X$ and $\delta=x-x'$, the family $0,\ (\delta_a-\delta_b)_{a\ne b}$ contains every element of $\F_p$ exactly $N/p$ times.
+\item[(ii)] $U$ is totally isotropic for the nondegenerate quadratic form $Q(z)=\sum_{a<b}(z_a-z_b)^2$ on $\F_p^d/\F_p\mathbf 1$. So $r\le(d-1)/2$.
+\item[(iii)] If $N>p^{r-1}$, then $X=U$ and $N=p^r$; so $X$ is a group.
+\item[(iv)] If $N=p$, then for every two vectors of $X$ the exponents of $x_a\bar x'_a$ form a planar difference set of order $d-1$ in $\Z_p$; in particular there is a projective plane of order $d-1$. Moreover $r\ne2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) By~\eqref{eq:n} a sum of $N$ $p$-th roots of unity is $0$, and the only linear relation between them is that their sum is $0$.
+
+(ii) $Q$ is well defined modulo $\mathbf 1$, and $Q(z)=d\sum z_a^2-(\sum z_a)^2$. An element $z$ of the radical satisfies $dz_a=\sum_bz_b$ for all $a$, and $p\nmid d$ since $p\mid N$; so $z\in\F_p\mathbf 1$. By (i), $2Q(\delta)=\frac Np\sum_{u\in\F_p}u^2=0$, as $p>3$. As $0\in X$ we get $Q(x)=Q(x')=Q(x-x')=0$ for $x,x'\in X$, so the bilinear form vanishes on $X\times X$ and hence on $U$. The space has dimension $d-1$.
+
+(iii) Let $0\ne u\in U$. By the pigeonhole principle two elements of $X$ are equal modulo $\F_pu$; so a nonzero multiple of $u$ is a difference of two elements of $X$. By~\eqref{eq:n} and a Galois automorphism, $|\sum_a\zeta^{u_a}|^2=n$. For $a\ne b$ the function $u_a-u_b$ is not zero on $U$, since otherwise $x_a\bar x_b$ would be constant on $X$, with a sum different from $0$. So
+\[d^2+(p^r-1)(d-1)=\sum_{u\in U}\Bigl|\sum_a\zeta^{u_a}\Bigr|^2=p^rd ,\]
+which gives $p^r=N$, and $X=U$.
+
+(iv) The first statement is (i) with $N/p=1$. Let $r=2$, and let $Y\subset U^*$ consist of $0$ and the functions $u\mapsto u_a-u_b$, $a\ne b$. By (i), for $x\ne x'$ in $X$ the $p$ values of these functions on $x-x'$ are different. So $|Y|=p$, and $(\lambda-\lambda')(x-x')\ne0$ for $\lambda\ne\lambda'$ in $Y$ and $x\ne x'$ in $X$. Both $X$ and $Y$ span the plane they lie in and contain $0$, so they are not contained in lines. By the theorem of R\'edei and Megyesi (see~\cite{LS83}) a set of $p$ points in the affine plane over $\F_p$ which is not a line determines at least $(p+3)/2$ directions. The directions of $U^*$ correspond to those of $U$ by taking kernels, and by the inequality above no direction determined by $Y$ corresponds to one determined by $X$. So $2\cdot\frac{p+3}2\le p+1$, a contradiction.
+\end{proof}
+
+\begin{corollary}
+Let $N=p$ be prime and $d\le6$, so $d=3,4,6$. Every endpoint ETF in $\C^d$ whose entries are, after multiplication of vectors and coordinates by phases, $p$-th roots of unity comes from a difference set in $\Z_p$.
+\end{corollary}
+\begin{proof}
+By (ii), $r\le2$, and $r\neq2$ by (iv).
+\end{proof}
+
+\begin{theorem}[computer-assisted]\label{t:comp}
+The same holds for $N=p=73,307,757$, i.e.\ $d=9,18,28$.
+\end{theorem}
+\begin{proof}
+Let $0\in X$ and $0\ne x\in X$. By the multiplier theorem every planar difference set of order $n$ in $\Z_p$ has a unique translate fixed by multiplication with a given prime divisor of $n$. We list all these sets. Galois automorphisms multiply $X$ by elements of $\F_p^*$; so we may take for $\{x_a\}$ one of the sets in the list, up to $\F_p^*$, in a fixed order (in all cases there is one class). If $y\in X$, $y\ne0,x$, then $\{y_a\}$ and $\{x_a-y_a\}$ are translates of sets in the list. The program \texttt{code/prime-roots-check.cpp} finds all such $y$, which we call partners, and for each partner $y\notin\F_px$ it counts the partners $z\ne y$ for which $\{z_a-y_a\}$ is a planar difference set. If $r>1$, some $y\in X$ is outside $\F_px$, and there are at least $p-3$ such $z$. The result is
+\begin{center}
+\begin{tabular}{r|rrrrrr}
+$p$ & $7$ & $13$ & $31$ & $73$ & $307$ & $757$\\ \hline
+$d$ & $3$ & $4$ & $6$ & $9$ & $18$ & $28$\\
+partners outside $\F_px$ & $0$ & $0$ & $20$ & $6$ & $92$ & $900$\\
+largest number of $z$ & $0$ & $0$ & $12$ & $0$ & $0$ & $27$\\
+$p-3$ & $4$ & $10$ & $28$ & $70$ & $304$ & $754$
+\end{tabular}
+\end{center}
+So $r=1$.
+\end{proof}
+
+\begin{remark}
+The partners in the table show that three vectors can satisfy all conditions without being in a harmonic ETF. So an argument with three vectors is not sufficient for Conjecture~A.
+\end{remark}
+
+\begin{remark}
+Let $N=p$ and $r>1$. The matrix $(\lambda(x))$, $\lambda\in Y$, $x\in X$, is then a Butson Hadamard matrix of type $(p,p)$ which is not equivalent to the Fourier matrix, and by Hirasaka, Kim and Mizoguchi~\cite{HKM15} there is a non-Desarguesian projective plane of order $p$. No such plane is known. So in this case an ETF which is not harmonic would give two planes: one of order $d-1$, and a non-Desarguesian one of prime order $d^2-d+1$.
+\end{remark}
+
+We found no earlier statement of Theorems~\ref{t:main} and~\ref{t:comp}, after a search that did not include MathSciNet or zbMATH.
+
+\begin{thebibliography}{9}
+\bibitem{HKM15} M.~Hirasaka, K.-T.~Kim and Y.~Mizoguchi, \emph{Uniqueness of Butson Hadamard matrices of small degrees}, arXiv:1402.6807.
+\bibitem{Kob26} Y.~Kobayashi, \emph{Equiangular tight frames of $d^2-d+1$ vectors are flat}, 2026, \url{https://github.com/yudaikobayashi/maximal-complex-etf-flat}.
+\bibitem{Kob26d} Y.~Kobayashi, \emph{Do $d^2-d+1$ equiangular vectors in $\C^d$ force a projective plane of order $d-1$?}, 2026, \url{https://github.com/yudaikobayashi/equiangular-tight-frames-projective-planes}.
+\bibitem{LS83} L.~Lov\'asz and A.~Schrijver, \emph{Remarks on a theorem of R\'edei}, Studia Sci.\ Math.\ Hungar.\ 16 (1983), 449--454.
+\bibitem{STDH07} M.~A.~Sustik, J.~A.~Tropp, I.~S.~Dhillon and R.~W.~Heath, \emph{On the existence of equiangular tight frames}, Linear Algebra Appl.\ 426 (2007), 619--635.
+\end{thebibliography}
+\end{document}

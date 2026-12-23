@@ -1,0 +1,24 @@
+p=7 d=3 multiplier 2: orbits 3, PDS fixed by the multiplier: 2
+classes under multiplication by F_p^*: 1
+rep 0: partners y: total 5, proportional to x: 5 (expected p-2 = 5), nontrivial: 0 (matching problems solved: 22)
+   max |N(y)| over nontrivial y: 0 (a nonlinear X through 0,x,y needs >= p-3 = 4)  => every X containing 0 and x is linear
+p=13 d=4 multiplier 3: orbits 5, PDS fixed by the multiplier: 4
+classes under multiplication by F_p^*: 1
+rep 0: partners y: total 11, proportional to x: 11 (expected p-2 = 11), nontrivial: 0 (matching problems solved: 97)
+   max |N(y)| over nontrivial y: 0 (a nonlinear X through 0,x,y needs >= p-3 = 10)  => every X containing 0 and x is linear
+p=31 d=6 multiplier 5: orbits 11, PDS fixed by the multiplier: 10
+classes under multiplication by F_p^*: 1
+rep 0: partners y: total 49, proportional to x: 29 (expected p-2 = 29), nontrivial: 20 (matching problems solved: 775)
+   max |N(y)| over nontrivial y: 12 (a nonlinear X through 0,x,y needs >= p-3 = 28)  => every X containing 0 and x is linear
+p=73 d=9 multiplier 2: orbits 9, PDS fixed by the multiplier: 8
+classes under multiplication by F_p^*: 1
+rep 0: partners y: total 77, proportional to x: 71 (expected p-2 = 71), nontrivial: 6 (matching problems solved: 778)
+   max |N(y)| over nontrivial y: 0 (a nonlinear X through 0,x,y needs >= p-3 = 70)  => every X containing 0 and x is linear
+p=307 d=18 multiplier 17: orbits 103, PDS fixed by the multiplier: 102
+classes under multiplication by F_p^*: 1
+rep 0: partners y: total 397, proportional to x: 305 (expected p-2 = 305), nontrivial: 92 (matching problems solved: 38120)
+   max |N(y)| over nontrivial y: 0 (a nonlinear X through 0,x,y needs >= p-3 = 304)  => every X containing 0 and x is linear
+p=757 d=28 multiplier 3: orbits 85, PDS fixed by the multiplier: 84
+classes under multiplication by F_p^*: 1
+rep 0: partners y: total 1655, proportional to x: 755 (expected p-2 = 755), nontrivial: 900 (matching problems solved: 70132)
+   max |N(y)| over nontrivial y: 27 (a nonlinear X through 0,x,y needs >= p-3 = 754)  => every X containing 0 and x is linear
