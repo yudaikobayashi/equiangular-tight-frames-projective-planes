@@ -1,0 +1,155 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\cj}[1]{\overline{#1}}
+
+\title[Equiangular tight frames and projective planes]{Do $d^2-d+1$ equiangular vectors in $\C^d$ force\\ a projective plane of order $d-1$?}
+\author{Yudai Kobayashi}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+An equiangular tight frame (ETF) of $d^2-d+1$ vectors in $\C^d$ has the largest size that is possible below $d^2$. All known examples come from abelian planar difference sets, hence from projective planes of order $d-1$. Whether there are others was asked, in an equivalent form, by Iosue, Mooney, Ehrenberg and Gorshkov in 2024. We conjecture that there are none, so that $d^2-d+1$ such vectors exist only if a projective plane of order $d-1$ exists, and we collect the evidence. As new evidence we prove that every ETF which comes from an abelian planar difference set is infinitesimally rigid: up to equivalence it is an isolated point in the space of all such frames.
+\end{abstract}
+\maketitle
+\noindent\textit{Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed.}
+
+\section{The conjecture}
+Let $d\ge3$ and $N=d^2-d+1$. An \emph{endpoint ETF} is a set of $N$ unit vectors in $\C^d$ with $|\langle x,y\rangle|^2=\frac{d-1}{d^2}$ for $x\ne y$. Such a set is automatically a tight frame, and no ETF has more than $N$ and fewer than $d^2$ vectors (Fickus, Jasper and Mixon~\cite{FJM26}). Two ETFs are \emph{equivalent} if they differ by a unitary or antiunitary map, by the order of the vectors, and by multiplying the vectors by phases.
+
+Let $D=\{g_1,\dots,g_d\}$ be a planar difference set in an abelian group $A$ of order $N$: every nonzero element of $A$ is $g_k-g_a$ for exactly one pair $(k,a)$. Then the vectors
+\begin{equation}\label{eq:harm}
+x_\chi=\tfrac1{\sqrt d}\bigl(\chi(g_1),\dots,\chi(g_d)\bigr),\qquad \chi\in\widehat A,
+\end{equation}
+are an endpoint ETF~\cite{XZG05,DF07}. The translates of $D$ are the lines of a projective plane of order $d-1$. We know of no other endpoint ETF.
+
+\begin{conjecture}\label{c:strong}
+Every endpoint ETF in $\C^d$ is equivalent to one of the form~\eqref{eq:harm}.
+\end{conjecture}
+\begin{conjecture}\label{c:weak}
+If there is an endpoint ETF in $\C^d$, then there is a projective plane of order $d-1$.
+\end{conjecture}
+
+Conjecture~\ref{c:strong} implies Conjecture~\ref{c:weak}. The converse of Conjecture~\ref{c:weak} is not claimed: no construction of an ETF from a plane without an abelian group acting regularly is known.
+Abelian planar difference sets of order $n$ exist if $n$ is a prime power (Singer), and for $n<2\,000\,000$ only then (Gordon~\cite{Gordon94}). So by Conjecture~\ref{c:strong} an endpoint ETF exists, for $d\le2\,000\,000$, exactly when $d-1$ is a prime power. The first open case is that of $43$ vectors in $\C^7$; there is no plane of order $6$.
+
+Conjecture~\ref{c:weak} is similar to the question whether a complete set of mutually unbiased bases in $\C^d$ exists only if there is a projective plane of order $d$ (Saniga, Planat and Rosu~\cite{SPR04}).
+
+\subsection*{Origin of the question}
+Iosue, Mooney, Ehrenberg and Gorshkov~\cite{IMEG24} study \emph{projective toric $2$-designs}: finite sets $X$ of points of $\T^d/\T$ over which the monomials $z_az_b\cj{z_cz_e}$ have the same averages as over the whole torus. They prove $|X|\ge d^2-d+1$, obtain equality from planar difference sets, and ask (\cite{IMEG24}, Section~5) whether equality is possible for all $d$, and
+\begin{quote}``Must the minimal design be a group?''\end{quote}
+They remark that a positive answer would exclude $43$ points for $d=7$, and they ask for direct connections between toric designs and finite projective planes.
+
+A minimal design is the same as a flat endpoint ETF: the condition says that a certain square matrix has orthogonal rows, and for the columns this means that all inner products of the points, as vectors in $\C^d$, have squared absolute value $d-1$ (\cite{Kob26}, Corollary~B, (b)$\Leftrightarrow$(d)). By the flatness theorem of~\cite{Kob26} \emph{every} endpoint ETF is flat. So Conjecture~\ref{c:strong} is equivalent to a positive answer to their question, where ``group'' means: a subgroup of $\T^d/\T$, after a translation. (A subgroup of order $N$ with this property gives an abelian planar difference set, by \cite{Kob26}, Corollary~B.)
+So the question behind Conjecture~\ref{c:strong} is due to~\cite{IMEG24}, although they do not state an expected answer. We did not find Conjecture~\ref{c:weak}, the formulation for arbitrary equiangular vectors, or Theorem~\ref{thm:rigid} below in the literature; the search did not include MathSciNet or zbMATH.
+
+\section{Evidence}
+\begin{enumerate}
+\item \emph{Flatness}~\cite{Kob26}. Every endpoint ETF has a unique orthonormal basis (up to order and phases) in which all coordinates have modulus $1/\sqrt d$, as in~\eqref{eq:harm}. In terms of this basis Conjecture~\ref{c:strong} says that for the set $\Lambda_d=\{0\}\cup\{e_a-e_b\}$ in the lattice $A_{d-1}$ every spectrum is a coset of a subgroup.
+\item \emph{The case $d=3$.} Conjecture~\ref{c:strong} is true for $d=3$: the ETF of $7$ vectors in $\C^3$ is unique (Sz\"oll\H{o}si~\cite{Szollosi14}).
+\item \emph{Transitive symmetry group}~\cite{Kob26c}. Conjecture~\ref{c:strong} is true for an ETF whose symmetry group is transitive on the vectors, if all prime divisors of $N$ are larger than $d$.
+\item \emph{Symmetries behave like collineations.} If $d-1$ is not a square, an endpoint ETF has no unitary symmetry of order $2$~\cite{Kob26b}; compare Baer's theorem that an involution of a plane of non-square order is a perspectivity. If a unitary symmetry of prime order fixes a vector and fixes $t$ of the $d$ basis lines, it fixes exactly $t^2-t+1$ vectors~\cite{Kob26c}, the number of points of a plane of order $t-1$.
+\item \emph{Numerical searches}~\cite{Kob26,Kob26c}. For $d=4,5,6,8$ all solutions found, more than $74\,000$ in total, have the triple products of the ETFs~\eqref{eq:harm}. For $d=7$ no solution was found, neither in $26\,853$ random starts without symmetry nor with any of the possible symmetry types imposed.
+\item \emph{Rigidity}. The ETFs~\eqref{eq:harm} cannot be deformed (Theorem~\ref{thm:rigid} below).
+\end{enumerate}
+
+There are also reasons for caution. The numerical evidence covers only $d\le8$. For Hadamard matrices, which are an analogous extremal object, the small orders are given by group constructions, while in larger orders there are very many matrices without any symmetry. A counterexample to Conjecture~\ref{c:strong} would be a new kind of ETF, and it would be of interest too.
+
+\section{Rigidity}
+Write the vectors of~\eqref{eq:harm}, multiplied by $\sqrt d$, as the columns of the matrix $R=(\chi(g_k))_{k,\chi}$, and change the phases: $R_{k\chi}(\varepsilon)=\chi(g_k)e^{i\varepsilon\theta_k(\chi)}$ with $\theta_k(\chi)\in\R$. The change is \emph{trivial} if $\theta_k(\chi)=\alpha_k+\beta(\chi)$; it then only multiplies rows and columns by phases. The trivial changes form a space of dimension $d+N-1$.
+
+\begin{theorem}\label{thm:rigid}
+Let $D$ be a planar difference set of $d\ge3$ elements in an abelian group. If the squared absolute values of the inner products of the columns of $R(\varepsilon)$ are constant to first order in $\varepsilon$, then the change is trivial.
+\end{theorem}
+
+\begin{corollary}\label{cor:iso}
+Every endpoint ETF sufficiently close to an ETF of the form~\eqref{eq:harm} is equivalent to it.
+\end{corollary}
+\begin{proof}
+Let $V\subset\T^{d\times N}$ be the set of matrices whose columns have inner products of squared absolute value $d-1$. By Theorem~\ref{thm:rigid} the kernel at $R$ of the linearised equations is the tangent space of the orbit of $R$ under multiplication of rows and columns by phases. By the implicit function theorem $V$ lies near $R$ in a submanifold whose tangent space at $R$ is this kernel; it contains the orbit and has the same dimension, so near $R$ the set $V$ is the orbit. Now let endpoint ETFs $X_i$ converge to $X$, given by~\eqref{eq:harm}. By~\cite{Kob26} each $X_i$ is flat in some orthonormal basis. After passing to a subsequence these bases converge, to a basis in which $X$ is flat; this is the standard basis, up to order and phases, by uniqueness. So $X_i$, written in its own basis, is a matrix in $V$ close to the orbit of $R$, and it is equivalent to $X$ for large $i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigid}]
+\emph{Step 1: reduction to a combinatorial statement.}
+For $\psi\in\widehat A$ let $s_\psi=\sum_a\psi(g_a)$; so $|s_\psi|^2=d-1$ for $\psi\ne1$. The inner product of the columns $\chi$ and $\chi\psi$ is $s_\psi$, and the first-order condition for this pair is
+\begin{equation}\label{eq:lin}
+\sum_k\bigl(\theta_k(\chi\psi)-\theta_k(\chi)\bigr)\im\bigl(\cj{s_\psi}\,\psi(g_k)\bigr)=0 .
+\end{equation}
+Write $\theta_k(\chi)=\sum_{x\in A}t_k(x)\chi(x)$ with complex $t_k(x)$. As~\eqref{eq:lin} holds for all $\chi$, it says that for all $x\in A$ and $\psi\ne1$
+\[
+(\psi(x)-1)\sum_kt_k(x)\im\bigl(\cj{s_\psi}\psi(g_k)\bigr)=0 .
+\]
+There is no condition for $x=0$, and the terms $t_k(0)$ are a trivial change. We show that for $x\ne0$ the vector $t=(t_k(x))_k$ is constant in $k$; then the whole change is trivial. Let $L=\langle x\rangle$. We may assume that $t$ is real, since the equations are real, and that $\sum_kt_k=0$, since constant vectors are solutions ($\sum_k\cj{s_\psi}\psi(g_k)=|s_\psi|^2$ is real). We have to show $t=0$.
+
+Define $F\colon A\to\R$ by $F(0)=0$ and $F(g_k-g_a)=t_k-t_a$ for $k\ne a$. This is well defined, because $D$ is a planar difference set, and
+\[
+\sum_{z\in A}F(z)\psi(z)=\sum_kt_k\bigl(\psi(g_k)\cj{s_\psi}-\cj{\psi(g_k)}s_\psi\bigr)=2i\sum_kt_k\im\bigl(\cj{s_\psi}\psi(g_k)\bigr).
+\]
+It vanishes for all $\psi$ which are not trivial on $L$. So
+\begin{equation}\label{eq:F}
+F\text{ is constant on every coset of }L .
+\end{equation}
+
+\emph{Step 2: $|L|=3$.}
+Let $T_\psi=\sum_kt_k\psi(g_k)$ and let $L^\perp$ be the group of the $N/|L|$ characters trivial on $L$. By Parseval,
+\[
+4\sum_{\psi\in L^\perp}\im(\cj{s_\psi}T_\psi)^2=N\sum_zF(z)^2=N\sum_{k,a}(t_k-t_a)^2=2Nd\,\|t\|^2 .
+\]
+Since $T_1=0$, the left side is at most $4(d-1)\sum_{\psi\in L^\perp}|T_\psi|^2=4(d-1)\frac N{|L|}\sum_cP_c^2$, where $P_c$ is the sum of the $t_k$ with $g_k$ in the coset $c$ of $L$. Hence
+\begin{equation}\label{eq:norm}
+\tfrac{|L|d}2\|t\|^2\le(d-1)\sum_cP_c^2\le(d-1)\,p\,\|t\|^2 ,
+\end{equation}
+where $p$ is the largest number of elements of $D$ in a coset of $L$. Suppose $t\ne0$. Then $p>|L|/2$. The $p(p-1)$ differences of these elements are distinct and lie in $L\setminus\{0\}$, so $p(p-1)\le|L|-1$. As $|L|$ is odd, $p\ge\frac{|L|+1}2$, so $\frac{|L|^2-1}4\le|L|-1$, and $|L|=3$, $p=2$.
+
+\emph{Step 3: $|L|=3$ is impossible.}
+Let $L=\{0,u,-u\}$ and number $D$ so that $u=g_1-g_2$. This is the only representation of $u$, so only the coset of $g_1$ and $g_2$ contains two elements of $D$. By~\eqref{eq:F}, $t_1-t_2=F(u)=F(0)=0$; let $\tau=t_1=t_2$. Then $\sum_cP_c^2=\|t\|^2+2\tau^2$, and~\eqref{eq:norm} gives $2\tau^2\ge\bigl(\frac{3d}{2(d-1)}-1\bigr)\|t\|^2>\frac12\|t\|^2$. So $\tau\ne0$ and
+\begin{equation}\label{eq:rest}
+\sum_{k\ge3}t_k^2=\|t\|^2-2\tau^2<2\tau^2 .
+\end{equation}
+We may assume $\tau>0$. Let $a\ge3$. The element $z=g_1-g_a+u$ is not $0$, since $u=g_a-g_1$ is not possible. Let $z=g_k-g_b$. By~\eqref{eq:F}, $F(z)=F(g_1-g_a)$, that is,
+\begin{equation}\label{eq:three}
+t_k-t_b=\tau-t_a .
+\end{equation}
+Here $k\ge3$: for $k=1$ we would have $g_a-g_b=u$, and for $k=2$, as $g_1+u-g_2=2u=-u$, we would have $g_b-g_a=u$; both contradict $a\ge3$. From $g_k+g_a=g_1+u+g_b$ we see:
+\begin{itemize}
+\item $k$ determines $a$: $g_a-g_b=g_1+u-g_k$ is a given element, not $0$, and it has only one representation. So $a\mapsto k$ is a permutation of $\{3,\dots,d\}$.
+\item $b$ determines the sum $g_k+g_a$, hence the set $\{k,a\}$. So each $b$ occurs for at most two $a$.
+\end{itemize}
+Now add~\eqref{eq:three} over all $a\ge3$. As $\sum_{a\ge3}t_a=\sum_{a\ge3}t_{k(a)}=-2\tau$,
+\[
+\sum_{a\ge3}t_{b(a)}=-4\tau-(d-2)\tau=-(d+2)\tau .
+\]
+The terms with $b(a)\in\{1,2\}$ are equal to $\tau>0$. So the other terms, at most $d-2$ in number, have a sum of at most $-(d+2)\tau$, and by the Cauchy--Schwarz inequality the sum of their squares is at least $\frac{(d+2)^2}{d-2}\tau^2>(d+6)\tau^2$. On the other hand it is at most $2\sum_{b\ge3}t_b^2<4\tau^2$ by~\eqref{eq:rest}, a contradiction.
+\end{proof}
+
+The proof does not use a computer. The program \texttt{code/rigidity-check.py} confirms the theorem for $d=3,4,5,6,8$ by the rank of the full linear system, and for $d=9,10,12$ from~\eqref{eq:F}.
+
+\begin{remark}
+If Conjecture~\ref{c:strong} fails for some $d$ for which a planar abelian difference set exists, the other ETFs are not limits of deformations of the known ones; they are separate solutions. For $d-1$ not a prime power the theorem says nothing about existence.
+\end{remark}
+
+\begin{thebibliography}{99}
+\bibitem{DF07} C.~Ding and T.~Feng, \emph{A generic construction of complex codebooks meeting the Welch bound}, IEEE Trans.\ Inform.\ Theory 53 (2007), 4245--4250.
+\bibitem{FJM26} M.~Fickus, J.~Jasper and D.~G.~Mixon, \emph{The Singer--Zauner gap for equiangular tight frames}, arXiv:2605.28738 (2026).
+\bibitem{Gordon94} D.~M.~Gordon, \emph{The prime power conjecture is true for $n<2{,}000{,}000$}, Electron.\ J.\ Combin.\ 1 (1994), R6.
+\bibitem{IMEG24} J.~T.~Iosue, T.~C.~Mooney, A.~Ehrenberg and A.~V.~Gorshkov, \emph{Projective toric designs, quantum state designs, and mutually unbiased bases}, Quantum 8 (2024), 1546; arXiv:2311.13479.
+\bibitem{Kob26} Y.~Kobayashi, \emph{Equiangular tight frames of $d^2-d+1$ vectors are flat}, 2026, \url{https://github.com/yudaikobayashi/maximal-complex-etf-flat}.
+\bibitem{Kob26b} Y.~Kobayashi, \emph{Quaternionic tight simplices from Fano planes, and their symmetries of order two}, 2026, \url{https://github.com/yudaikobayashi/quaternionic-simplices-fano-planes}.
+\bibitem{Kob26c} Y.~Kobayashi, \emph{Transitive equiangular tight frames of $d^2-d+1$ vectors}, 2026, \url{https://github.com/yudaikobayashi/equiangular-tight-frames-projective-planes}.
+\bibitem{SPR04} M.~Saniga, M.~Planat and H.~Rosu, \emph{Mutually unbiased bases and finite projective planes}, J.\ Opt.\ B: Quantum Semiclass.\ Opt.\ 6 (2004), L19--L20.
+\bibitem{Szollosi14} F.~Sz\"oll\H{o}si, \emph{All complex equiangular tight frames in dimension 3}, arXiv:1402.6429 (2014).
+\bibitem{XZG05} P.~Xia, S.~Zhou and G.~B.~Giannakis, \emph{Achieving the Welch bound with difference sets}, IEEE Trans.\ Inform.\ Theory 51 (2005), 1900--1907.
+\end{thebibliography}
+\end{document}

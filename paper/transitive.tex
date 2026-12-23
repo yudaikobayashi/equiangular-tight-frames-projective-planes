@@ -1,0 +1,122 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Aut}{\operatorname{Aut}}
+
+\title{Transitive equiangular tight frames of $d^2-d+1$ vectors}
+\author{Yudai Kobayashi}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textit{Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed.}
+
+
+Let $d\ge3$ and $N=d^2-d+1$. A set $X$ of $N$ lines in $\C^d$ is an \emph{endpoint ETF} if it is an equiangular tight frame, i.e.\ $|\langle x,y\rangle|^2=\frac{d-1}{d^2}$ for distinct unit vectors $x,y$ spanning lines of $X$, and $\sum_{x}xx^*=\frac Nd I$.
+Its symmetry group $\Aut(X)$ consists of the unitary and antiunitary maps of $\C^d$, modulo scalars, permuting $X$; $G_0\subseteq\Aut(X)$ denotes the subgroup of unitary symmetries, of index at most $2$.
+
+We use one fact from~\cite{Kob26} (Theorem~A there): \emph{$X$ is flat with respect to a unique orthonormal basis $(u_1,\dots,u_d)$}, i.e.\ $|\langle x,u_k\rangle|^2=\frac1d$ for all $x$ and $k$.
+
+\begin{lemma}\label{lem:basic}
+Let $X$ be an endpoint ETF and $(u_k)$ its basis.
+\begin{enumerate}
+\item[(a)] $\Aut(X)$ permutes the lines $\C u_k$. Let $K_0\subseteq G_0$ be the subgroup fixing every $\C u_k$; it is normal in $\Aut(X)$, abelian, and $G_0/K_0$ embeds in the symmetric group $S_d$.
+\item[(b)] $K_0$ acts semiregularly on $X$.
+\item[(c)] Let $a\in K_0$, $a\ne1$, be represented by $\operatorname{diag}(a_1,\dots,a_d)$. Then $\big|\sum_ka_k\big|^2=d-1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A symmetry maps $X$ to an endpoint ETF flat with respect to the image basis; by uniqueness it permutes the lines $\C u_k$. In the basis $(u_k)$ the elements of $K_0$ are diagonal unitary matrices modulo scalars, so $K_0$ is abelian; it is the kernel of the action of $G_0$ on the $d$ lines $\C u_k$, and it is normal in $\Aut(X)$ because conjugation by an antiunitary monomial map preserves the diagonal unitary group.
+
+(b) If $\operatorname{diag}(a_k)$ fixes the line $\C x$, then $a_kx_k=\lambda x_k$ for all $k$, and $x_k\ne0$ by flatness; so $a$ is the scalar $\lambda$, i.e.\ $a=1$ in $K_0$.
+
+(c) Let $V$ be the real space of Hermitian $d\times d$ matrices with $\langle A,B\rangle=\operatorname{tr}(AB)$, and $V_{\rm off}$ the subspace of matrices with zero diagonal. The projections $xx^*$, $x\in X$, are linearly independent (their Gram matrix is $(1-c)I+cJ$ with $c<1$), and by flatness they are orthogonal to $u_ku_k^*-\frac1dI$ for all $k$; so they form a basis of $\R I\oplus V_{\rm off}$, a space of dimension $1+d(d-1)=N$. The symmetry $a$ permutes this basis, so its number of fixed points on $X$ is its trace on $\R I\oplus V_{\rm off}$. On the entries $(k,l)$, $(l,k)$ it acts by multiplication by $a_k\bar a_l$, with trace $2\operatorname{Re}(a_k\bar a_l)$. Hence the number of fixed points is $1+\sum_{k\ne l}a_k\bar a_l=1-d+|\sum_ka_k|^2$, and it is $0$ by (b).
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+Let $X$ be an endpoint ETF in $\C^d$ whose symmetry group is transitive on $X$, and suppose that every prime divisor of $N=d^2-d+1$ is larger than $d$. Then $K_0$ acts regularly on $X$, and the characters $\chi_1,\dots,\chi_d$ of $K_0$ given by $a\mapsto a_k/a_1$ form a planar difference set in the abelian group $\widehat{K_0}$ of order $N$. In particular there is a projective plane of order $d-1$ with an abelian collineation group acting regularly on its points.
+Conversely, every abelian planar difference set of order $d-1$ gives an endpoint ETF with a regular abelian symmetry group.
+\end{theorem}
+
+\begin{proof}
+As $N$ is odd and $[\Aut(X):G_0]\le2$, the orbits of $G_0$ on $X$ have the same size and their number divides $\gcd(N,2)=1$; so $G_0$ is transitive and $N$ divides $|G_0|$.
+Let $p^e$ be the exact power of a prime $p$ dividing $N$. Since $p>d$, $p$ does not divide $|S_d|$, so by Lemma~\ref{lem:basic}(a) a Sylow $p$-subgroup of $G_0$, of order at least $p^e$, lies in $K_0$. Hence $N$ divides $|K_0|$. By Lemma~\ref{lem:basic}(b) every orbit of $K_0$ has $|K_0|$ points, so $|K_0|=N$ and $K_0$ is regular.
+
+The characters $\chi_k$ are well defined on $K_0$ (diagonal matrices modulo scalars). As $K_0$ is regular, its representation on $(\R I\oplus V_{\rm off})\otimes\C$, the permutation representation on the basis $X$, is the regular representation, in which each character of $K_0$ occurs once. On the other hand $K_0$ acts on $\C I$ trivially and on the complexification of the real span of the entries $(k,l),(l,k)$ by the characters $\chi_k\bar\chi_l$ and $\chi_l\bar\chi_k$. So the $d(d-1)$ quotients $\chi_k\bar\chi_l$ ($k\ne l$) are exactly the $N-1$ nontrivial characters, each once: $\{\chi_k\}$ is a planar difference set (written multiplicatively) in $\widehat{K_0}\cong K_0$. Its development is a projective plane of order $d-1$ on which $\widehat{K_0}$ acts regularly.
+
+The converse is the harmonic construction: for a planar difference set $D=\{\chi_1,\dots,\chi_d\}$ in an abelian group $A$ of order $N$ (now viewed as characters of the dual group), the vectors $x_g=\frac1{\sqrt d}(\chi_k(g))_k$, $g\in\widehat A$, satisfy $|\langle x_g,x_h\rangle|^2=\frac1{d^2}|\sum_k\chi_k(g^{-1}h)|^2=\frac{d-1}{d^2}$ for $g\ne h$, by the difference property, and $\widehat A$ acts regularly on them by diagonal matrices~\cite{XZG05,DF07}.
+\end{proof}
+
+The hypothesis on $N$ can be weakened, at the price of an arithmetic condition, using Lemma~\ref{lem:basic}(c) and the classical self-conjugacy argument.
+
+\begin{corollary}\label{cor:selfconj}
+Let $X$ be an endpoint ETF in $\C^d$ with a transitive symmetry group. Let $p>d$ be a prime dividing $N$, and $\ell\ne p$ a prime such that the exponent of $\ell$ in $d-1$ is odd. Then the order of $\ell$ modulo $p$ is odd.
+\end{corollary}
+
+\begin{proof}
+As in the proof of Theorem~\ref{thm:main}, $K_0$ contains an element $a$ of order $p$. Represent it by a diagonal matrix with $a^p=I$ (multiply by a scalar), so $a_k=\zeta^{g_k}$ with $\zeta=e^{2\pi i/p}$. By Lemma~\ref{lem:basic}(c), $\alpha=\sum_k\zeta^{g_k}\in\Z[\zeta]$ satisfies $\alpha\bar\alpha=d-1$.
+If the order of $\ell$ modulo $p$ is even, then $-1$ is a power of $\ell$ modulo $p$, so complex conjugation lies in the decomposition group of every prime ideal $\mathfrak l$ of $\Z[\zeta]$ above $\ell$, and $\bar{\mathfrak l}=\mathfrak l$. Then $v_{\mathfrak l}(d-1)=v_{\mathfrak l}(\alpha)+v_{\mathfrak l}(\bar\alpha)=2v_{\mathfrak l}(\alpha)$ is even; but $\ell$ is unramified in $\Q(\zeta)$, so $v_{\mathfrak l}(d-1)=v_\ell(d-1)$ is odd, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:711}
+\begin{enumerate}
+\item[(a)] No endpoint ETF in $\C^7$ ($43$ vectors) has a unitary symmetry of order $43$.
+\item[(b)] No endpoint ETF in $\C^{11}$ ($111$ vectors) has a unitary symmetry of order $37$.
+\end{enumerate}
+In particular no endpoint ETF in $\C^7$ or $\C^{11}$ has a transitive symmetry group.
+\end{corollary}
+
+\begin{proof}
+A unitary symmetry $a$ of prime order $p>d$ lies in $K_0$, since $p\nmid d!$.
+(a) Here $p=43=N$. By Lemma~\ref{lem:basic}(b) every orbit of $K_0$ has $|K_0|$ points, so $|K_0|\le43$, and $43$ divides $|K_0|$; hence $K_0$ is regular, and the second paragraph of the proof of Theorem~\ref{thm:main} gives a planar difference set of order $6$, which does not exist by the Bruck--Ryser theorem.
+(b) Here $a_k=\zeta^{g_k}$ after normalising $a^{37}=I$, and $\alpha=\sum_k\zeta^{g_k}$ satisfies $\alpha\bar\alpha=10$ by Lemma~\ref{lem:basic}(c). The proof of Corollary~\ref{cor:selfconj} with $\ell=2$ applies: $2$ is a primitive root modulo $37$, so its order $36$ is even, while $v_2(10)=1$.
+For a transitive group, $N$ divides $|G_0|$ (proof of Theorem~\ref{thm:main}), so there are unitary symmetries of order $43$, respectively $37$.
+\end{proof}
+
+\begin{remark}
+For $d=11$ the argument does not need the nonexistence of the projective plane of order $10$. The first values of $d$ with $d-1$ not a prime power that are covered neither by Corollary~\ref{cor:selfconj} nor by Theorem~\ref{thm:main} together with the Bruck--Ryser theorem are $19,23,29,31,37,45$; for $d=25,51,76$ Theorem~\ref{thm:main} reduces the question to abelian planar difference sets of orders $24,50,75$ (\texttt{code/transitive-survey.py}).
+We found no earlier statement of Theorem~\ref{thm:main} or of Corollary~\ref{cor:711}, after a search that did not include MathSciNet or zbMATH. The ETFs with a regular abelian group of diagonal symmetries are the harmonic ETFs~\cite{XZG05,DF07}; what is new is that transitivity and the condition on $N$ force this.
+\end{remark}
+
+
+\section*{Symmetries of an ETF of $43$ vectors in $\C^7$}
+Whether there is an endpoint ETF in $\C^7$ is open; there is no projective plane of order $6$.
+
+\begin{lemma}\label{lem:fix}
+Let $X$ be an endpoint ETF in $\C^d$ with basis $(u_k)$, and let $g\in G_0$ have prime order $p$. Write a representative as $U=P_\sigma\Delta$ with a permutation matrix $P_\sigma$ and a diagonal unitary $\Delta$ (Lemma~\ref{lem:basic}(a)), and let $t$ be the number of fixed points of $\sigma$. Then $g$ fixes $f=|\operatorname{tr}U|^2-t+1$ elements of $X$. If $f>0$, the diagonal entries of $\Delta$ at the fixed points of $\sigma$ are all equal, after multiplying $U$ by a scalar we may take $\Delta=I$ on them, and $f=t^2-t+1$. If $f=0$, then $p$ divides $N$.
+\end{lemma}
+\begin{proof}
+As in the proof of Lemma~\ref{lem:basic}(c), $f$ is the trace of $h\mapsto UhU^*$ on $\R I\oplus V_{\rm off}$. Its trace on all Hermitian matrices is $|\operatorname{tr}U|^2$, and on the span of the $u_ku_k^*$, which it permutes by $\sigma$, it is $t$; this gives the formula. If $Ux=\lambda x$ with $x\in X$, then $\Delta_{kk}x_k=\lambda x_k$ at the fixed points $k$ of $\sigma$, and $x_k\ne0$; so $\Delta_{kk}=\lambda$ there. The cycles of $\sigma$ of length $p$ contribute $0$ to $\operatorname{tr}U$, so $\operatorname{tr}U=t\lambda$ and $f=t^2-t+1$. If $f=0$, all orbits of $\langle g\rangle$ on $X$ have length $p$.
+\end{proof}
+
+\begin{proposition}\label{prop:43}
+Let $X$ be an ETF of $43$ vectors in $\C^7$. Then $K_0=1$, and $G_0$ is isomorphic to a subgroup of $\Z_7\rtimes\Z_3$; so $|G_0|$ divides $21$ and $|\Aut(X)|$ divides $42$. An element of order $3$ permutes the basis with cycle type $(3,3,1)$ and an element of order $7$ with cycle type $(7)$; each fixes exactly one element of $X$.
+\end{proposition}
+\begin{proof}
+By Theorem~8 of~\cite{Kob26b} ($6$ is not a square) $G_0$ has odd order. By Corollary~\ref{cor:711}(a) and Lemma~\ref{lem:basic}(b), an element $g\ne1$ of $K_0$ of prime order $p$ has no fixed point, so $p\mid43$, which is impossible; hence $K_0=1$ and $G_0$ embeds in $S_7$. Let $g$ have prime order $p\in\{3,5,7\}$. By Lemma~\ref{lem:fix}, as $p\nmid43$, $f=t^2-t+1>0$.
+If $\sigma$ is a $5$-cycle, $t=2$ and the three fixed vectors are $\frac1{\sqrt7}(a,a,a,a,a,b,e)$ with $|a|=|b|=|e|=1$; two of them have $|\langle x,y\rangle|\ge\frac{5-2}7$, but $\frac9{49}>\frac6{49}$.
+If $\sigma$ is a $3$-cycle, $t=4$ and the $13$ fixed vectors lie in a $5$-dimensional subspace, where $13$ equiangular lines have squared angle at least $\frac{13-5}{5\cdot12}=\frac2{15}>\frac6{49}$ (Welch bound).
+So an element of order $3$ has type $(3,3,1)$, and as every subgroup $\Z_3^2$ of $S_7$ contains a $3$-cycle, a Sylow $3$-subgroup of $G_0$ has order $3$; a Sylow $7$-subgroup has order $7$. A group of order dividing $21$ is $\Z_7\rtimes\Z_3$ or one of its subgroups.
+\end{proof}
+
+\begin{remark}
+Numerical searches (Levenberg--Marquardt from many random starts, with each of the three symmetry types $\Z_7$, $\Z_3$, $\Z_7\rtimes\Z_3$ imposed and without symmetry) found no ETF of $43$ vectors in $\C^7$, while the same programs found the Singer frames for $d=4,5,6,8$ with every symmetry type they have. This is no proof. All $74\,950$ solutions found for $d=4,5,6,8$ have the triple products of a Singer frame.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{DF07} C.~Ding, T.~Feng, \emph{A generic construction of complex codebooks meeting the Welch bound}, IEEE Trans.\ Inform.\ Theory 53 (2007) 4245--4250.
+\bibitem{Kob26b} Y.~Kobayashi, \emph{Quaternionic tight simplices from Fano planes, and their symmetries of order two}, 2026, \texttt{https://github.com/yudaikobayashi/quaternionic-simplices-fano-planes}.
+\bibitem{Kob26} Y.~Kobayashi, \emph{Equiangular tight frames of $d^2-d+1$ vectors are flat}, 2026, \texttt{https://github.com/yudaikobayashi/maximal-complex-etf-flat}.
+\bibitem{XZG05} P.~Xia, S.~Zhou, G.~B.~Giannakis, \emph{Achieving the Welch bound with difference sets}, IEEE Trans.\ Inform.\ Theory 51 (2005) 1900--1907.
+\end{thebibliography}
+\end{document}

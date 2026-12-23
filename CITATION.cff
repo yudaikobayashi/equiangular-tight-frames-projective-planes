@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below (attribution is required)."
+title: "Do d^2-d+1 equiangular vectors in C^d force a projective plane of order d-1?"
+type: software
+authors:
+  - family-names: "Kobayashi"
+    given-names: "Yudai"
+    alias: "yudaikobayashi"
+date-released: 2026-12-23
+url: "https://github.com/yudaikobayashi/equiangular-tight-frames-projective-planes"
+abstract: "Conjecture: every equiangular tight frame of d^2-d+1 vectors in C^d comes from an abelian planar difference set, so that a projective plane of order d-1 exists (equivalent to a question of Iosue, Mooney, Ehrenberg and Gorshkov). Proved: the known frames are infinitesimally rigid, and the conjecture holds for transitive symmetry groups if all prime divisors of d^2-d+1 exceed d. Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed."
+license: CC-BY-4.0
