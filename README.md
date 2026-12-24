@@ -36,6 +36,8 @@ What is proved here:
 - **Small cases** (`paper/transitive.pdf`). No such ETF in C^7 has a unitary symmetry of order 43, and none in C^11 (111 vectors)
   has one of order 37. The symmetry group of 43 such vectors in C^7 (antiunitary ones included) is cyclic of order 1, 2, 3, 6 or 7;
   the cases Z_7 ⋊ Z_3 and order 14 are excluded by an interval computation with directed rounding (`code/d7-symmetry/`).
+  Order 7 is excluded as well by a GPU interval computation in
+  [complex-etf-c7-43-symmetries](https://github.com/yudaikobayashi/complex-etf-c7-43-symmetries), so the order is 1, 2, 3 or 6.
 
 The other proofs are by hand, except where a computer is mentioned. The conjectures are open; `paper/conjecture.pdf` lists the evidence and the reasons for caution.
 The literature search did not include MathSciNet or zbMATH.
