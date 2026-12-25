@@ -1,7 +1,8 @@
 # Do d²−d+1 equiangular vectors in C^d force a projective plane of order d−1?
 
 An equiangular tight frame (ETF) of N = d²−d+1 vectors in C^d has the largest size possible below d². All known examples
-come from abelian planar difference sets, hence from projective planes of order d−1.
+come from abelian planar difference sets (König 1999; rediscovered by Xia, Zhou and Giannakis 2005), hence from projective planes
+of order d−1. (König's paper was not available to us; the priority is as stated by Godsil and Roy, [arXiv:quant-ph/0511004](https://arxiv.org/abs/quant-ph/0511004).)
 
 - **Conjecture A.** All of them do. This is equivalent to a positive answer to a question asked in 2024 by Iosue, Mooney,
   Ehrenberg and Gorshkov ([arXiv:2311.13479](https://arxiv.org/abs/2311.13479), Section 5: "Must the minimal design be a group?").
@@ -29,6 +30,9 @@ What is proved here:
   a non-Desarguesian cyclic projective plane of order d−1 and a non-Desarguesian projective plane of prime order p.
 - **Self-conjugate primes** (`paper/roots-of-unity.pdf`). If the Gram matrix lies in Z[ζ_m] and a prime divisor ℓ ∤ m of d−1 has a power
   ≡ −1 mod m, there is no such ETF. For example, none of the 343 vectors in C^19 has entries that are roots of unity of 7-power order.
+  When the exponent of ℓ in d−1 is odd and the entries themselves (scaled to modulus 1) lie in Z[ζ_m], this follows from Theorem 18
+  of Sustik, Tropp, Dhillon and Heath (Linear Algebra Appl. 426 (2007), 619–635) and self-conjugacy; the example (ℓ = 3, exponent 2)
+  is not of this kind.
 - **Composite N** (`paper/roots-of-unity.pdf`, Section 4). For d ≤ 100 with N = d²−d+1 not prime, no such ETF has entries that are
   p-th roots of unity (p > 3 prime, up to phases); d = 19 is the corollary above (computer-assisted, two independent programs).
 - **Roots of unity in C^7** (`paper/roots-of-unity.pdf`, Section 5). No ETF of 43 vectors in C^7 has entries that are m-th roots of unity
@@ -40,7 +44,7 @@ What is proved here:
   [complex-etf-c7-43-symmetries](https://github.com/yudaikobayashi/complex-etf-c7-43-symmetries), so the order is 1, 2, 3 or 6.
 
 The other proofs are by hand, except where a computer is mentioned. The conjectures are open; `paper/conjecture.pdf` lists the evidence and the reasons for caution.
-The literature search did not include MathSciNet or zbMATH.
+Apart from the attributions above, we did not find these results in the literature we searched; the search did not include MathSciNet, zbMATH or Google Scholar.
 
 > Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed.
 

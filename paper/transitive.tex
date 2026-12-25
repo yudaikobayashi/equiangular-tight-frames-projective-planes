@@ -54,7 +54,7 @@ Let $p^e$ be the exact power of a prime $p$ dividing $N$. Since $p>d$, $p$ does 
 
 The characters $\chi_k$ are well defined on $K_0$ (diagonal matrices modulo scalars). As $K_0$ is regular, its representation on $(\R I\oplus V_{\rm off})\otimes\C$, the permutation representation on the basis $X$, is the regular representation, in which each character of $K_0$ occurs once. On the other hand $K_0$ acts on $\C I$ trivially and on the complexification of the real span of the entries $(k,l),(l,k)$ by the characters $\chi_k\bar\chi_l$ and $\chi_l\bar\chi_k$. So the $d(d-1)$ quotients $\chi_k\bar\chi_l$ ($k\ne l$) are exactly the $N-1$ nontrivial characters, each once: $\{\chi_k\}$ is a planar difference set (written multiplicatively) in $\widehat{K_0}\cong K_0$. Its development is a projective plane of order $d-1$ on which $\widehat{K_0}$ acts regularly.
 
-The converse is the harmonic construction: for a planar difference set $D=\{\chi_1,\dots,\chi_d\}$ in an abelian group $A$ of order $N$ (now viewed as characters of the dual group), the vectors $x_g=\frac1{\sqrt d}(\chi_k(g))_k$, $g\in\widehat A$, satisfy $|\langle x_g,x_h\rangle|^2=\frac1{d^2}|\sum_k\chi_k(g^{-1}h)|^2=\frac{d-1}{d^2}$ for $g\ne h$, by the difference property, and $\widehat A$ acts regularly on them by diagonal matrices~\cite{XZG05,DF07}.
+The converse is the harmonic construction: for a planar difference set $D=\{\chi_1,\dots,\chi_d\}$ in an abelian group $A$ of order $N$ (now viewed as characters of the dual group), the vectors $x_g=\frac1{\sqrt d}(\chi_k(g))_k$, $g\in\widehat A$, satisfy $|\langle x_g,x_h\rangle|^2=\frac1{d^2}|\sum_k\chi_k(g^{-1}h)|^2=\frac{d-1}{d^2}$ for $g\ne h$, by the difference property, and $\widehat A$ acts regularly on them by diagonal matrices. This construction is due to K\"onig~\cite{Koenig99} and was rediscovered by Xia, Zhou and Giannakis~\cite{XZG05} (see~\cite{GR09}, Section~2); see also~\cite{DF07}.
 \end{proof}
 
 The hypothesis on $N$ can be weakened, at the price of an arithmetic condition, using Lemma~\ref{lem:basic}(c) and the classical self-conjugacy argument.
@@ -85,7 +85,7 @@ For a transitive group, $N$ divides $|G_0|$ (proof of Theorem~\ref{thm:main}), s
 
 \begin{remark}
 For $d=11$ the argument does not need the nonexistence of the projective plane of order $10$. The first values of $d$ with $d-1$ not a prime power that are covered neither by Corollary~\ref{cor:selfconj} nor by Theorem~\ref{thm:main} together with the Bruck--Ryser theorem are $19,23,29,31,37,45$; for $d=25,51,76$ Theorem~\ref{thm:main} reduces the question to abelian planar difference sets of orders $24,50,75$ (\texttt{code/transitive-survey.py}). Theorem~\ref{thm:300} below settles all $d\le300$, with a computer.
-We found no earlier statement of Theorem~\ref{thm:main} or of Corollary~\ref{cor:711}, after a search that did not include MathSciNet or zbMATH. The ETFs with a regular abelian group of diagonal symmetries are the harmonic ETFs~\cite{XZG05,DF07}; what is new is that transitivity and the condition on $N$ force this.
+We found no earlier statement of Theorem~\ref{thm:main} or of Corollary~\ref{cor:711}, after a search that did not include MathSciNet or zbMATH. The ETFs with a regular abelian group of diagonal symmetries are the harmonic ETFs~\cite{Koenig99,XZG05,DF07}; we did not find a statement that transitivity and the condition on $N$ force this.
 \end{remark}
 
 
@@ -488,9 +488,11 @@ CFSG is used only through the classification of the finite $2$-transitive groups
 
 \begin{thebibliography}{99}
 \bibitem{DF07} C.~Ding, T.~Feng, \emph{A generic construction of complex codebooks meeting the Welch bound}, IEEE Trans.\ Inform.\ Theory 53 (2007) 4245--4250.
+\bibitem{GR09} C.~Godsil, A.~Roy, \emph{Equiangular lines, mutually unbiased bases, and spin models}, European J.\ Combin.\ 30 (2009) 246--262; arXiv:quant-ph/0511004.
 \bibitem{Gor94} D.~M.~Gordon, \emph{The prime power conjecture is true for $n<2{,}000{,}000$}, Electron.\ J.\ Combin.\ 1 (1994), R6.
 \bibitem{Kob26b} Y.~Kobayashi, \emph{Quaternionic tight simplices from Fano planes, and their symmetries of order two}, 2026, \texttt{https://github.com/yudaikobayashi/quaternionic-simplices-fano-planes}.
 \bibitem{Kob26} Y.~Kobayashi, \emph{Equiangular tight frames of $d^2-d+1$ vectors are flat}, 2026, \texttt{https://github.com/yudaikobayashi/maximal-complex-etf-flat}.
+\bibitem{Koenig99} H.~K\"onig, \emph{Cubature formulas on spheres}, in: Advances in Multivariate Approximation (Witten-Bommerholz, 1998), Math.\ Res.\ 107, Wiley-VCH, Berlin, 1999, 201--211 (not read; cited after~\cite{GR09}).
 \bibitem{FT63} W.~Feit and J.~G.~Thompson, \emph{Solvability of groups of odd order}, Pacific J.\ Math.\ 13 (1963), 775--1029.
 \bibitem{Ito51} N.~It\^o, \emph{On the degrees of irreducible representations of a finite group}, Nagoya Math.\ J.\ 3 (1951), 5--6.
 \bibitem{Wie64} H.~Wielandt, \emph{Finite permutation groups}, Academic Press, 1964.
