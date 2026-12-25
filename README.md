@@ -2,7 +2,7 @@
 
 An equiangular tight frame (ETF) of N = d²−d+1 vectors in C^d has the largest size possible below d². All known examples
 come from abelian planar difference sets (König 1999; rediscovered by Xia, Zhou and Giannakis 2005), hence from projective planes
-of order d−1. (König's paper was not available to us; the priority is as stated by Godsil and Roy, [arXiv:quant-ph/0511004](https://arxiv.org/abs/quant-ph/0511004).)
+of order d−1. (König 1999, Proposition 4(ii), read in the author's version; he uses the difference sets of prime power order.)
 
 - **Conjecture A.** All of them do. This is equivalent to a positive answer to a question asked in 2024 by Iosue, Mooney,
   Ehrenberg and Gorshkov ([arXiv:2311.13479](https://arxiv.org/abs/2311.13479), Section 5: "Must the minimal design be a group?").
